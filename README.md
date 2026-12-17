@@ -9,7 +9,7 @@
 
 Off-chain CLOB matching with per-fill on-chain settlement, custody, margin checks and position accounting are enforced by Soroban contracts.
 
-[Live App](https://kryonprotocol.vercel.app) · [Documentation](https://kryonprotocol.vercel.app/docs) · [Architecture](#architecture) · [Quick Start](#quick-start)
+[Live Testnet](https://kryonprotocol.live) · [Wallet-free Demo](https://kryonprotocol.live/onboarding/demo) · [Passkey Funding Pilot](https://kryonprotocol.live/onboarding) · [Documentation](https://kryonprotocol.live/docs) · [Architecture](#architecture) · [Quick Start](#quick-start)
 
 ![Network](https://img.shields.io/badge/network-Stellar%20Testnet-orange)
 ![Contracts](https://img.shields.io/badge/contracts-Soroban%20(Rust)-orange)
@@ -30,6 +30,16 @@ Kryon is a perpetual-futures DEX that pairs an **on-chain margin engine and sett
 - **Network:** Stellar **testnet** (test funds only). A trial mainnet deployment ran from 2026-07-07 and was retired on 2026-11-11: see [Status](#status--roadmap)
 
 Traders sign order intents with [Freighter](https://freighter.app), the matcher pairs them price-time priority, and every fill is settled on-chain through the order gateway into a single volume-weighted position per (trader, market).
+
+## Built during the hackathon
+
+For **Build Your Bridge · DeFi & Savings**, Kryon added a passkey funding pilot on Stellar Testnet, restored the testnet trading path, and published a wallet-free record of a physical-device rehearsal. [Hackathon implementation commit](https://github.com/SamyaDeb/KryonStellar/commit/10b9cb2de8ff2600e55ff289432397b0b226ba9b)
+
+- **Passkey Kit** creates and reconnects a Soroban smart wallet. The device passkey authorizes the test USDC transfer into a prepared trading account. Stellar Channels sponsors the wallet deployment and transfer.
+- **Reflector** supplies the keeper’s independent XLM price check. The pre-existing integration is demonstrated with a timestamped December 17 dry run that observed 22 bps of divergence against a 300 bps limit.
+- **Verified testnet trade** follows 0.10 test USDC from the smart wallet to the trade vault, through the opening and reduce-only closing fills for 1 XLM-PERP, and back to the trading account on withdrawal. The existing trading account signs order intents. [Wallet-free receipts](https://kryonprotocol.live/onboarding/demo) · [Demo video](https://kryonprotocol.live/onboarding/kryon-demo-2026-12-17.mp4) · [Pilot setup](kryon-protocol/infra/passkey-spike/README.md)
+
+Kryon’s perpetuals engine, vault, order gateway, matcher, trading terminal and Reflector integration predate the hackathon. [Pre-event source baseline](https://github.com/SamyaDeb/KryonStellar/tree/d8d91a2048e4b83f3a35aace5eec99eadfe823c3)
 
 ## Architecture
 
