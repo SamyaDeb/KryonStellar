@@ -14,7 +14,7 @@
       <p class="date"><time datetime="2026-12-17">17 December 2026</time> <span>Physical-device rehearsal</span></p>
       <h1>From passkey to withdrawal</h1>
       <p>A device passkey authorized <strong>0.10 test USDC</strong> to the trading account. Kryon deposited that amount, opened and closed one XLM perpetual, and withdrew the full collateral. Each receipt opens without a wallet.</p>
-      <p><a href="/onboarding/kryon-demo-2026-12-17.mp4">Watch the demo walkthrough</a></p>
+      <p><a href="/onboarding/kryon-demo-2026-12-17.mp4">Watch the demo walkthrough</a> · <a href="#release-check">View the later live release check</a></p>
     </div>
     <dl class="facts" aria-label="Rehearsal summary"><div><dt>Position opened</dt><dd>1 XLM-PERP</dd></div><div><dt>Entry and exit price</dt><dd>0.1169 <small>test USDC</small></dd></div><div><dt>Collateral withdrawn</dt><dd>0.10 <small>test USDC</small></dd></div></dl>
 
@@ -43,6 +43,17 @@
         <a href="https://stellar.expert/explorer/testnet/contract/CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63">Inspect the Reflector testnet contract</a>
       </aside>
     </div>
+    <section id="release-check" aria-labelledby="release-title">
+      <h2 id="release-title">Live release check</h2>
+      <p>On <time datetime="2026-12-17T07:27:19Z">17 December 2026 at 12:57:19 IST</time>, the trader completed a new 1 XLM-PERP round trip at 0.1185 test USDC, closed reduce-only, and withdrew the full 0.10 test USDC deposit. Both accounts were flat. This followed the deployment that cleared the terminal’s old paused banner.</p>
+      <ul>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/927d48e233514d950f3793d5f84ef45306387acdb65002bc7174e6ae08eba08d">Deposit</a> · Ledger 6293744</li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/5fe0ca3965819f1b57d311d422fc4fbf458e73e08dc90a1ccf37c6d0411a7283">Opening fill</a> · Ledger 6293750</li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/a1f50d4ec0feeb156a834a7ccba69e123f309e0cf3584262cfb03fc38141cb58">Reduce-only closing fill</a> · Ledger 6293752</li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/194bdb8a943330436ab365b6215a85f21b2398e8aba81927024b27bfd5286d77">Withdrawal</a> · Ledger 6293757</li>
+      </ul>
+      <p>The team-funded testnet maker posted a 1 XLM bid at 0.1177 and a 1 XLM ask at 0.1190 after the rehearsal. These orders can fill, are subject to the oracle price band, and expire on 21 December at 09:00 IST. <a href="/trade/XLM-PERP">Check the live terminal</a></p>
+    </section>
     <footer>Testnet rehearsal with test assets. Passkeys authorize funding. The existing trading account signs orders.</footer>
   </main>
 </body>
