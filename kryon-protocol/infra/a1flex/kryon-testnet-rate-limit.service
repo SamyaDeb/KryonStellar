@@ -1,0 +1,17 @@
+[Unit]
+Description=Kryon testnet loopback rate limit backend
+Before=kryon-web.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/kryon-testnet-rate-limit.env
+ExecStart=/usr/local/bin/node /opt/kryon-testnet-rate-limit/server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

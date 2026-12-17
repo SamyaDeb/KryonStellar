@@ -1,0 +1,19 @@
+[Unit]
+Description=Kryon testnet passkey onboarding pilot
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/kryon-passkey-onboarding.env
+WorkingDirectory=/opt/kryon-passkey-onboarding
+StateDirectory=kryon-passkey-onboarding
+ExecStart=/usr/local/bin/node onboarding-server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

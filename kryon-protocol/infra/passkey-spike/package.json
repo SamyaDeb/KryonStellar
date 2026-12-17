@@ -1,0 +1,16 @@
+{
+  "name": "kryon-testnet-passkey-spike",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "verify": "node verify.mjs",
+    "build:onboarding": "esbuild onboarding-browser.mjs --bundle --platform=browser --format=esm --minify --outfile=onboarding.bundle.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "16.4.1",
+    "esbuild": "0.28.2",
+    "passkey-kit": "0.20.1",
+    "playwright-core": "1.66.0"
+  }
+}
