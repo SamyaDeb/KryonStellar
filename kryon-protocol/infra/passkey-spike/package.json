@@ -13,5 +13,8 @@
     "esbuild": "0.28.2",
     "passkey-kit": "0.20.1",
     "playwright-core": "1.66.0"
+  },
+  "overrides": {
+    "axios": "^1.21.0"
   }
 }
