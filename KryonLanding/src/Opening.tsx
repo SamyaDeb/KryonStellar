@@ -9,7 +9,6 @@ const nav = [
   ['Trade', links.trade],
   ['Markets', links.markets],
   ['Portfolio', links.portfolio],
-  ['Activity', links.activity],
 ]
 
 function Header() {
