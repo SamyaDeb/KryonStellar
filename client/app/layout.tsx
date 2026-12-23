@@ -21,16 +21,16 @@ export const metadata: Metadata = {
   applicationName: "Kryon",
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.png?v=2", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "48x48" },
     ],
-    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    apple: { url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
     title: "Kryon | Perpetuals DEX",
     description: "Decentralised perpetual futures on Stellar/Soroban",
     siteName: "Kryon",
-    images: [{ url: "/icon-512.png", width: 512, height: 512 }],
+    images: [{ url: "/icon-512.png?v=2", width: 512, height: 512 }],
     type: "website",
   },
 };
