@@ -1,0 +1,324 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  text-align: left;
+  padding: 30rem 70rem 39rem;
+  background:
+    radial-gradient(ellipse at center, #0c1023, transparent 69%),
+    radial-gradient(ellipse 230rem 190rem at 8% 7%, #0e1424, transparent), var(--bg);
+  animation: loader-out 0.46s 2.8s ease both;
+}
+.loader > span:first-child,
+.loader:hover > span:first-child {
+  font-size: 25rem;
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #626785;
+}
+.loader strong {
+  font-size: 125rem;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  color: #222438;
+  font-weight: 530;
+}
+.loader .brand {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 64rem;
+  animation: brand-in 0.9s 0.15s both;
+}
+.loading-track {
+  position: absolute;
+  bottom: 39rem;
+  left: 70rem;
+  right: 70rem;
+  display: flex;
+  justify-content: space-between;
+  color: #757585;
+  font-size: 17rem;
+  font-weight: 500;
+  padding-bottom: 29rem;
+}
+.loading-track i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2rem;
+  background: linear-gradient(90deg, #b5b3ff 10%, #9496ec 65%, #4047df, transparent);
+  transform-origin: left;
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes brand-in {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    translate: 0 20rem;
+  }
+  to {
+    clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%);
+  }
+}
+.hero {
+  --stage: max(100svh, 750rem);
+  height: calc(var(--stage) + 154svh);
+}
+.hero-pin,
+.pin {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  height: 100svh;
+}
+.hero-pin {
+  height: var(--stage);
+  opacity: var(--fade, 1);
+}
+.hero-art,
+.hero-content {
+  position: absolute;
+  inset: 0;
+}
+.hero-art canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-content {
+  transform: translateY(var(--lift, 0));
+  will-change: transform;
+}
+.hero:not(.started) .hero-content {
+  visibility: hidden;
+}
+header {
+  display: flex;
+  align-items: center;
+  color: white;
+  height: 109rem;
+  margin: auto;
+  width: min(90.75%, 1372rem);
+  gap: 12rem;
+  position: relative;
+  z-index: 4;
+}
+.home {
+  display: flex;
+  margin-right: 49rem;
+}
+nav {
+  display: flex;
+  gap: 46rem;
+  flex: 1;
+  align-items: center;
+  font-size: 17rem;
+  font-weight: 520;
+}
+nav a:not(.btn) {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+nav a:not(.btn):hover {
+  color: #c9c5ff;
+}
+nav .btn {
+  margin-left: auto;
+  font-size: 15rem;
+}
+.menu {
+  display: none;
+}
+.hero-inner {
+  height: 850rem;
+  top: 50%;
+  transform: translateY(-50%);
+  position: absolute;
+  inset-inline: 0;
+}
+.hero-title {
+  position: absolute;
+  top: 226rem;
+  left: 0;
+}
+.program,
+.tabs {
+  padding: 4rem 16rem 4rem 4rem;
+  background: linear-gradient(115deg, #08091ad4, #191c4d7a);
+  gap: 10rem;
+  backdrop-filter: blur(12px);
+}
+.program span,
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 31rem;
+  padding: 0 13rem;
+  border-radius: 50rem;
+}
+.program span,
+.tabs [aria-pressed='true'] {
+  color: white;
+  background: linear-gradient(170deg, #101637, #38456c);
+  box-shadow: inset 0 0 0 1rem #ffffff10;
+}
+.program em {
+  font-style: normal;
+  background: linear-gradient(90deg, #dbdaff, #737699);
+  color: transparent;
+  background-clip: text;
+}
+.program svg {
+  width: 18rem;
+}
+.hero h1 {
+  margin: 45rem 0 0 0;
+  color: #f0f0fa;
+  background: none;
+  letter-spacing: -0.033em;
+}
+.hero h1 span {
+  display: block;
+  width: max-content;
+  transform: scaleX(1.085);
+  transform-origin: left;
+}
+.hero h1 span:nth-child(2) {
+  color: #e3e2f1;
+}
+.hero h1 span:last-child {
+  transform: scaleX(1.045);
+  color: #d4d4e8;
+}
+.stats {
+  position: absolute;
+  display: flex;
+  top: 614rem;
+  left: 0;
+  gap: 62rem;
+  color: #d2d2e5;
+}
+.stats div {
+  position: relative;
+}
+.stats div + div:before,
+.community dl div + div:before {
+  content: '';
+  position: absolute;
+  left: -31rem;
+  top: 20%;
+  height: 90%;
+  width: 1px;
+  background: linear-gradient(transparent, #ffffff40, transparent);
+}
+.stats dt {
+  font-size: 25rem;
+  line-height: 30rem;
+  font-weight: 530;
+  letter-spacing: -0.03em;
+}
+.stats dd {
+  font-size: 13.5rem;
+  margin-top: 9rem;
+}
+.stats div:first-child {
+  width: 104rem;
+}
+.stats div:nth-child(2) {
+  width: 66rem;
+}
+.hero-text {
+  position: absolute;
+  right: 0;
+  top: 508rem;
+  width: 321rem;
+  color: #e9e9fa;
+}
+.hero-text p {
+  font-size: 15.5rem;
+}
+.hero-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 46rem;
+}
+.hero-actions .btn {
+  padding-inline: 0;
+}
+.hero-actions .primary {
+  width: 150rem;
+}
+.hero-actions .glass {
+  width: 155rem;
+}
+.highlight {
+  position: relative;
+}
+.highlight .edge-glow {
+  inset: -6rem;
+  border-radius: 15rem;
+  filter: drop-shadow(0 0 5rem #6573ff);
+}
+.highlight .edge-glow:before {
+  background: conic-gradient(
+    from var(--turn),
+    transparent,
+    #739aff 190deg,
+    #afffff 225deg,
+    transparent 226deg
+  );
+  animation-duration: 3s;
+}
+.started :is(header, .program, h1 span, .stats div, .hero-text p, .hero-actions) {
+  animation: enter 1s var(--ease) both;
+}
+.started header {
+  animation-delay: 0.38s;
+}
+.started .program {
+  animation-delay: 0.2s;
+}
+.started h1 span:first-child,
+.started .stats div:first-child {
+  animation-delay: 0.28s;
+}
+.started h1 span:nth-child(2),
+.started .stats div:nth-child(2) {
+  animation-delay: 0.42s;
+}
+.started h1 span:nth-child(3),
+.started .stats div:nth-child(3),
+.started .hero-text p {
+  animation-delay: 0.56s;
+}
+.started .hero-actions {
+  animation-delay: 0.75s;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 32rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+.hero:not(.started) .hero-art {
+  opacity: 0;
+}

@@ -1,0 +1,413 @@
+@media (min-width: 851px) and (max-width: 1044px) {
+  nav {
+    gap: 20rem;
+  }
+  .home {
+    margin-right: 25rem;
+  }
+  .logos {
+    margin-right: 0;
+  }
+  .hero-inner {
+    max-width: 85%;
+  }
+  .hero h1 {
+    font-size: 50rem;
+  }
+  .hero-text {
+    width: 301rem;
+  }
+  .hero-text p {
+    font-size: 14rem;
+  }
+  .hero-actions .btn {
+    width: 144rem;
+  }
+}
+@media (min-width: 851px) and (min-aspect-ratio: 2/1) {
+  .hero-art {
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+}
+
+@media (max-width: 850px), (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero-pin {
+    height: var(--stage);
+  }
+  .hero-pin {
+    position: relative;
+  }
+}
+@media (max-width: 850px) {
+  :root {
+    font-size: clamp(0.88px, 0.237vw, 1.18px);
+  }
+  body {
+    font-size: 16rem;
+    line-height: 1.4;
+  }
+  .wrap {
+    width: min(90%, 580rem);
+  }
+  h1,
+  h2,
+  .intro h2,
+  .platforms h2 {
+    font-size: min(9.2vw, 44rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  h3 {
+    font-size: 22rem;
+  }
+  .btn {
+    height: 48rem;
+    font-size: 15rem;
+  }
+  .loader {
+    padding: 42rem 6vw;
+  }
+  .loader > span:first-child {
+    font-size: 18rem;
+  }
+  .loader strong {
+    font-size: 68rem;
+  }
+  .loader .brand {
+    height: 38rem;
+  }
+  .loading-track {
+    left: 6vw;
+    right: 6vw;
+    bottom: 6vw;
+    font-size: 14rem;
+  }
+  .loading-track span:nth-child(2) {
+    display: none;
+  }
+  .hero,
+  .hero-pin {
+    height: auto;
+    --art-size: min(93vw, 478rem);
+  }
+  .hero-content {
+    position: relative;
+    transform: none;
+    padding-bottom: 6rem;
+  }
+  .hero-art {
+    height: var(--art-size);
+    top: calc(176rem + min(30vw, 143rem));
+    mask-image: linear-gradient(transparent, black 9%, black 91%, transparent);
+  }
+  header {
+    height: 80rem;
+    width: 90%;
+    gap: 15rem;
+  }
+  .home {
+    margin-right: auto;
+  }
+  .home .brand {
+    height: min(5vw, 22rem);
+  }
+  header > .btn {
+    height: 40rem;
+    padding-inline: 14rem;
+    font-size: 14rem;
+    gap: 5rem;
+  }
+  header > .btn svg {
+    width: 16rem;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    color: white;
+    width: 35rem;
+    height: 44rem;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 72rem;
+    width: 100%;
+    padding: 28rem 24rem;
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+    z-index: 8;
+    background: #0b0b20fa;
+    box-shadow: 0 16rem 64rem #000b;
+    border-radius: 19rem;
+    border: 1px solid var(--line);
+  }
+  nav.open {
+    display: flex;
+  }
+  nav a {
+    height: 51rem;
+  }
+  nav .btn {
+    margin: 15rem 0 0;
+  }
+  .hero-inner {
+    position: relative;
+    height: auto;
+    top: auto;
+    transform: none;
+    text-align: center;
+  }
+  .hero-title,
+  .stats,
+  .hero-text {
+    position: static;
+  }
+  .hero-title {
+    padding-top: 19rem;
+  }
+  .hero h1 {
+    font-size: min(10.2vw, 48rem);
+    margin: 22rem auto 0;
+    line-height: 1;
+  }
+  .hero h1 span {
+    margin: auto;
+    transform-origin: center;
+  }
+  .program {
+    font-size: 14rem;
+  }
+  .stats {
+    margin: calc(var(--art-size) + 38rem) auto 0;
+    gap: 0;
+    max-width: 386rem;
+    justify-content: space-between;
+  }
+  .stats div {
+    width: 33.333% !important;
+  }
+  .stats div + div:before {
+    left: 0;
+    top: 7%;
+  }
+  .stats dd {
+    margin: 3rem 0 0;
+  }
+  .hero-text {
+    margin: 28rem auto 0;
+    width: min(386rem, 100%);
+    color: #c0c1d8;
+  }
+  .hero-text p {
+    font-size: 16rem;
+  }
+  .hero-actions {
+    margin-top: 30rem;
+    gap: 16rem;
+  }
+  .hero-actions .glass,
+  .hero-actions .highlight {
+    width: 50%;
+  }
+  .hero-actions .primary {
+    width: 100%;
+  }
+  .pill + h2,
+  .intro h2,
+  .platforms h2 {
+    margin-top: 24rem;
+  }
+  .benefits {
+    padding-top: 50rem;
+    padding-bottom: 32rem;
+  }
+  .intro {
+    display: block;
+    margin-bottom: 62rem;
+  }
+  .intro > div + div {
+    margin-top: 26rem;
+    width: 100%;
+  }
+  .intro .btn {
+    margin-top: 28rem;
+  }
+  .tiles {
+    display: flex;
+    flex-direction: column;
+  }
+  .tiles .stars {
+    inset: -70rem 0 auto 57%;
+    height: 95rem;
+  }
+  .tiles article,
+  .tiles article:nth-of-type(-n + 2) {
+    height: auto;
+    padding-bottom: 36rem;
+    overflow: hidden;
+  }
+  .tiles article:last-child .tile-label {
+    margin-top: 0;
+  }
+  .tiles .diagram,
+  .tiles article:nth-of-type(-n + 2) .diagram {
+    height: 205rem;
+    padding: 0;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .circuit {
+    width: 325rem;
+  }
+  .d3 .circuit {
+    top: -39rem;
+  }
+  .tiles h3,
+  .tiles article:nth-of-type(-n + 2) h3 {
+    max-width: 85%;
+  }
+  .tiles p {
+    max-width: 88%;
+  }
+  .tiles .edge-glow {
+    opacity: 0.6;
+  }
+  .film {
+    height: 200svh;
+  }
+  .film .pin {
+    display: grid;
+    place-items: center;
+  }
+  .film canvas {
+    height: min(100svh, 110vw);
+    mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
+  }
+  .dashboard {
+    padding: 0;
+  }
+  .dashboard:before,
+  .dashboard:after {
+    height: 430rem;
+  }
+  .dashboard h2 {
+    max-width: 91%;
+    margin: auto;
+    text-wrap: balance;
+  }
+  .dashboard > p {
+    width: min(85%, 400rem);
+    margin: 14rem auto 0;
+    font-size: 16rem;
+    line-height: 1.4;
+  }
+  .dashboard > .stars {
+    inset: 60rem 4% auto;
+  }
+  .dash-space {
+    width: 94vw;
+    height: 59.32vw;
+    margin-top: 41rem;
+    border-radius: 16rem;
+  }
+  .dash {
+    transform-origin: top left;
+    scale: calc(94vw / 1160rem);
+  }
+  .dash .btn {
+    font-size: 13.5rem;
+  }
+  .platforms {
+    display: block;
+    margin: 95rem auto 55rem;
+    height: auto;
+  }
+  .platforms > div:first-child {
+    width: auto;
+    margin: 0;
+  }
+  .platforms p {
+    margin-top: 22rem;
+  }
+  .logos {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 660/580;
+    margin: 12rem auto 0;
+    grid-auto-rows: 20%;
+    align-content: center;
+  }
+  .logos:before {
+    background-size:
+      16.66666% 100%,
+      100% 20%;
+  }
+  .logos a svg {
+    width: 82% !important;
+  }
+  .logos a:nth-of-type(2) svg {
+    width: 57% !important;
+  }
+}
+@media (max-width: 370px) {
+  .hero .btn {
+    font-size: 14rem;
+  }
+  .program {
+    font-size: 13rem;
+  }
+  header .btn svg {
+    display: none;
+  }
+  .stats dd {
+    font-size: 13rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+  .film {
+    height: auto;
+  }
+  .film .pin {
+    position: relative;
+    height: auto;
+  }
+  .film canvas {
+    height: min(65vw, 100svh);
+  }
+}
+
+@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    /* Bring Benefits into view on either side of the rising hand. */
+    margin-bottom: calc(38svh - var(--stage));
+  }
+  .dashboard {
+    margin-top: -62svh;
+  }
+}
+@media (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .film .pin {
+    background: radial-gradient(ellipse at 50% 45%, #15194788, transparent 73%);
+  }
+  .film canvas {
+    height: min(82svh, 136vw);
+    mask-image: linear-gradient(transparent, #000 17%, #000 78%, transparent);
+  }
+  .dashboard {
+    margin-top: -45svh;
+  }
+}
