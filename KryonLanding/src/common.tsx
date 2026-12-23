@@ -9,7 +9,6 @@ export const links = {
   trade: app + '/trade/XLM-PERP',
   markets: app + '/markets',
   portfolio: app + '/portfolio',
-  activity: app + '/dashboard',
   docs: app + '/docs',
 }
 export const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')

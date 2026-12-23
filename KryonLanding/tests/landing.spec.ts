@@ -236,12 +236,11 @@ test('Kryon links to the terminal and labels testnet and sample data', async ({ 
   await expect(page.locator('nav .btn')).toHaveText('Docs')
   await expect(page.locator('nav .btn')).toHaveAttribute('href', /\/docs$/)
   await expect(page.locator('nav')).not.toContainText(/GitHub|\d/)
-  await expect(page.locator('nav a')).toHaveText(['Trade', 'Markets', 'Portfolio', 'Activity', 'Docs'])
+  await expect(page.locator('nav a')).toHaveText(['Trade', 'Markets', 'Portfolio', 'Docs'])
   for (const [name, path] of [
     ['Trade', '/trade/XLM-PERP'],
     ['Markets', '/markets'],
     ['Portfolio', '/portfolio'],
-    ['Activity', '/dashboard'],
   ])
     await expect(page.locator('nav a', { hasText: name })).toHaveAttribute('href', new RegExp(path + '$'))
   await expect(page.locator('body')).not.toContainText(/FXIFY|Get Funded|prop firm|\bNaN\b/i)
