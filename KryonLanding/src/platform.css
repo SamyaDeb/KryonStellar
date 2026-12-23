@@ -78,40 +78,48 @@
   margin: 56rem auto 0;
   max-width: 100%;
 }
+/* An even glass bezel around the screen. The corners are concentric: the outer
+   radius is the inner radius plus the bezel. */
 .dash {
+  --bezel: 9rem;
+  --radius: 30rem;
   position: relative;
   width: 1160rem;
   height: 732rem;
-  padding: 16rem 22rem 0 17rem;
+  padding: var(--bezel);
   text-align: left;
-  display: flex;
   color: #e0dff8;
   font-size: 13.5rem;
   font-weight: 500;
   line-height: 1.2;
-  border: 2rem solid #ffffff1e;
-  border-radius: 27rem;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 47% 0%, #1a193a 0%, #040415 58%, #02020e 85%);
+  border-radius: var(--radius);
+  background: linear-gradient(#262a55, #14162f 22%, #0e1024 60%, #171a38);
   box-shadow:
-    inset 0 8rem 0 #01010c,
-    inset 0 14rem 0 #ffffff0e;
+    0 0 0 1px #02020a,
+    0 2rem 6rem #0009,
+    0 40rem 90rem -20rem #000000d9;
   transform: perspective(1400rem) rotateX(7deg) translateY(100rem);
   transition: transform 1.5s var(--ease);
 }
 .visible .dash {
   transform: none;
 }
-.dash:after {
+/* The bezel's outer edge: a hairline lit from above that dims down the sides. */
+.dash:before {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 8rem;
-  background: linear-gradient(90deg, #090915, #353660, #090915);
+  inset: 0;
+  padding: max(1px, 1.25rem);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 0, #e4e7ff, transparent),
+    linear-gradient(#8d95e6b3, #5a62b34d 34%, #474e9438 72%, #7e87dd80);
+  mask:
+    linear-gradient(black, black) content-box exclude,
+    linear-gradient(black, black);
+  pointer-events: none;
 }
-.dash svg:not(.chart svg) {
+.dash svg:not(.t-candles) {
   width: 17rem;
   height: 17rem;
 }
@@ -119,285 +127,6 @@
   height: 40rem;
   border-radius: 8rem;
   font-size: 13.5rem;
-}
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  padding: 30rem 20rem 35rem;
-  width: 232rem;
-  border-right: 1px solid #ffffff16;
-  background: #02020c44;
-}
-.sidebar .brand {
-  height: 20rem;
-  align-self: flex-start;
-  margin-bottom: 21rem;
-}
-.sidebar .btn {
-  margin-bottom: 26rem;
-}
-.sidebar > span {
-  margin: 0 13rem 8rem;
-  color: #868698;
-}
-.sidebar > div {
-  height: 41rem;
-  display: flex;
-  align-items: center;
-  gap: 10rem;
-  color: #89889f;
-  padding: 0 13rem;
-}
-.sidebar > div:first-of-type {
-  color: white;
-  border-radius: 7rem;
-  border: 1px solid #ffffff15;
-  background: radial-gradient(ellipse at bottom, #262563, transparent);
-}
-.sidebar > div:nth-last-child(2) {
-  margin-top: auto;
-}
-.panel {
-  width: 864rem;
-  padding: 17rem 17rem 0;
-  margin-left: 21rem;
-  background: linear-gradient(#101024, #02020faa 75%);
-  border-radius: 12rem;
-}
-.dash-bar,
-.dash-bar > div,
-.analysis,
-.chart-title,
-.legend,
-.goals div {
-  display: flex;
-  align-items: center;
-}
-.dash-bar {
-  height: 61rem;
-  gap: 11rem;
-  background: linear-gradient(115deg, #18173088, #13122e77);
-  margin: -17rem -17rem 0;
-  padding: 0 17rem;
-  color: #a6a6bd;
-}
-.dash-bar > span,
-.dash-bar > div,
-.dash-bar > svg:last-of-type {
-  padding: 8rem;
-  border: 1px solid var(--line);
-  border-radius: 7rem;
-  color: white;
-}
-.dash-bar > span {
-  margin-left: auto;
-}
-.dash-bar > svg:last-of-type {
-  box-sizing: content-box;
-}
-.dash-bar > div {
-  gap: 13rem;
-  height: 41rem;
-  background: #ffffff09;
-  margin-left: 12rem;
-}
-.dash-bar img {
-  width: 32rem;
-  border-radius: 6rem;
-}
-.dash-bar small {
-  display: block;
-  color: var(--sub);
-}
-.analysis {
-  height: 98rem;
-  gap: 14rem;
-}
-.analysis > span {
-  width: 51rem;
-  height: 51rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(45deg, #2f2e78, #14153b);
-  border: 1px solid #504b9a;
-}
-.analysis > div:first-of-type > small {
-  display: block;
-  width: max-content;
-  margin-bottom: 6rem;
-}
-.analysis > div:first-of-type > div {
-  display: flex;
-  align-items: center;
-  gap: 7rem;
-  font-size: 22rem;
-}
-.analysis div span,
-.analysis em {
-  font-size: 14rem;
-  font-style: normal;
-}
-.analysis em {
-  color: #75d4fa;
-}
-.analysis .btn {
-  margin-left: auto;
-}
-.analysis small,
-.goals small,
-.totals small,
-.chart-title span {
-  border-radius: 20rem;
-  border: 1px solid var(--line);
-  padding: 3rem 13rem;
-  font-size: 11rem;
-  background: #ffffff0b;
-}
-.metrics {
-  display: grid;
-  grid-template-columns: 182rem 1fr;
-  grid-template-rows: 223rem 181rem;
-  gap: 6rem;
-}
-.metrics > div,
-.goals > div {
-  border: 1px solid #ffffff1a;
-  border-radius: 14rem;
-  padding: 14rem;
-  background: linear-gradient(#15142966, #070712);
-}
-.metrics .totals {
-  font-size: 15rem;
-  background: radial-gradient(ellipse 70% 46% at 42% 8%, #232254, transparent);
-  box-shadow: inset -1rem 1rem 1rem #70c2ff;
-}
-.totals hr {
-  border: 0;
-  border-top: 1px solid #ffffff15;
-  margin: 15rem 0;
-}
-.totals > div {
-  font-size: 18rem;
-  margin-bottom: 14rem;
-}
-.totals small {
-  padding: 3rem 7rem;
-  vertical-align: middle;
-}
-.totals span {
-  font-size: 11rem;
-  color: #777890;
-  display: block;
-  margin-top: 4rem;
-}
-.metrics .clock {
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 105%, #1c2161, transparent 68%), linear-gradient(#12111f, #070717);
-}
-.clock > div {
-  margin: auto;
-  padding-top: 17rem;
-  position: relative;
-  width: 130rem;
-  height: 130rem;
-  border: 1rem solid var(--line);
-  border-radius: 50%;
-  background: linear-gradient(#131321, #0b0b1e70);
-}
-.clock > div:after {
-  content: '';
-  position: absolute;
-  inset: -5rem;
-  border-bottom: 4rem solid #4947d1;
-  border-radius: 50%;
-  rotate: -30deg;
-  animation: clock 15s linear infinite;
-}
-@keyframes clock {
-  to {
-    rotate: 330deg;
-  }
-}
-.clock > div > div {
-  font-size: 18rem;
-  margin: 18rem 0 0;
-}
-.clock small:last-child {
-  font-size: 9rem;
-  color: #75768b;
-}
-.metrics .chart {
-  grid-column: 2;
-  grid-row: 1/3;
-  padding: 12rem 19rem;
-  background:
-    radial-gradient(ellipse 72% 80% at 12% 4%, #34339a, transparent 78%),
-    linear-gradient(174deg, #232460, #060614 36%, #03030e 80%);
-}
-.chart-title {
-  justify-content: space-between;
-  font-size: 15rem;
-}
-.chart-title span {
-  display: flex;
-  align-items: center;
-  gap: 10rem;
-  padding: 10rem 14rem;
-  border-radius: 13rem;
-  font-size: 13rem;
-}
-.chart > svg {
-  width: 100%;
-  margin-top: 12rem;
-  overflow: visible;
-}
-.chart-title svg {
-  width: 17rem;
-  height: 17rem;
-  margin: 0;
-}
-.chart text {
-  font-size: 11px;
-  fill: #908fa9;
-}
-.growth {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 4px 5px currentColor);
-}
-.visible .growth {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 4s 0.22s linear;
-}
-.legend {
-  justify-content: space-between;
-  margin: 11rem 14rem 0 38rem;
-  font-size: 11rem;
-  color: #b2b0c6;
-}
-.legend i {
-  display: inline-block;
-  width: 9rem;
-  height: 9rem;
-  margin-right: 7rem;
-  border-radius: 50%;
-}
-.goals {
-  display: grid;
-  grid-template-columns: 1fr 1fr 245rem;
-  gap: 10rem;
-  margin-top: 25rem;
-  font-size: 16rem;
-}
-.goals > span:first-child {
-  grid-column: span 2;
-}
-.goals div {
-  font-size: 12rem;
-  justify-content: space-between;
-  height: 62rem;
 }
 .platforms {
   display: flex;

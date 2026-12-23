@@ -230,7 +230,7 @@ test('Kryon links to the terminal and labels testnet and sample data', async ({ 
   await expect(page.locator('.program')).toContainText('Stellar Testnet')
   await expect(page.locator('#root')).not.toContainText(/test USDC|test funds|demo account/i)
   expect((await page.locator('#root').innerText()).match(/testnet/gi)).toHaveLength(1)
-  await expect(page.locator('.analysis')).toContainText('Sample data')
+  await expect(page.locator('.t-feed')).toHaveText(process.env.LANDING_URL ? /(Live|Sample) order book/ : 'Sample order book')
   await expect(page.locator('.hero-actions .primary')).toHaveAttribute('href', /\/trade\/XLM-PERP$/)
   await expect(page.locator('.hero-actions .glass')).toHaveAttribute('href', /\/docs$/)
   await expect(page.locator('nav .btn')).toHaveText('Docs')
@@ -257,6 +257,29 @@ test('Kryon links to the terminal and labels testnet and sample data', async ({ 
     )
     expect(new Set(heights).size).toBe(1)
   }
+})
+
+test('the terminal shows a two-sided order book that keeps moving', async ({ page }) => {
+  await page.goto('/#home')
+  await page.locator('.terminal').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+  await expect(page.locator('.dashboard')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.ask .t-row')).toHaveCount(10)
+  await expect(page.locator('.bid .t-row')).toHaveCount(10)
+  const numbers = (selector: string) =>
+    page.locator(selector).evaluateAll((nodes) => nodes.map((node) => Number(node.textContent)))
+  // One side at a time could straddle an update, so read both together.
+  const book = await page.locator('.t-levels').evaluate((el) => {
+    const read = (s: string) => [...el.querySelectorAll(s)].map((b) => Number(b.textContent))
+    return { asks: read('.ask b'), bids: read('.bid b') }
+  })
+  expect(Math.min(...book.asks)).toBeGreaterThan(Math.max(...book.bids))
+  expect(book.asks).toEqual([...book.asks].sort((a, b) => b - a))
+  expect(book.bids).toEqual([...book.bids].sort((a, b) => b - a))
+  expect(await numbers('.t-candles .now')).toHaveLength(1)
+  const before = await page.locator('.t-levels').innerText()
+  await expect.poll(() => page.locator('.t-levels').innerText()).not.toBe(before)
+  await page.getByRole('button', { name: 'Trades' }).click()
+  await expect(page.locator('.t-tape .t-row').first()).toBeVisible()
 })
 
 test('the integrated homepage opens the trading terminal and returns home', async ({ page }) => {

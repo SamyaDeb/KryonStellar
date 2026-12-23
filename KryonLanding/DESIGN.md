@@ -22,7 +22,7 @@ The opening clock starts with the loader. After the phone has opened, short whee
           [          ] [          ]
           [      ] [      ] [     ]
                    trader animation
-                  sample portfolio
+                  trading terminal
           ecosystem                logo matrix
              silhouettes / trader reviews
              fireworks / Ready to trade?
@@ -35,6 +35,6 @@ The opening clock starts with the loader. After the phone has opened, short whee
 | 13.5–18.5 | Skipped. The hero leads into Benefits. |
 | 18.5–26.5 | Reveal five benefit illustrations, then transition directly into the trader animation. The comparison section is skipped. |
 | 26.5–32.5 | Scroll through the nebula, trader and light trails. |
-| 32.5–41.5 | Raise the dashboard and plot the growth curves. Reveal the six-item ecosystem grid and animate its highlighted route. |
+| 32.5–41.5 | Raise the trading terminal with its moving order book. Reveal the six-item ecosystem grid and animate its highlighted route. |
 | 41.5–51.5 | Raise the silhouettes under the trader reviews. Draw the two light trails and expand into a radial burst of pink and cyan streaks. |
 | 51.5–67 | The walkthrough ends on “Ready to trade?” with a Launch App link and continuously moving sparks. |
