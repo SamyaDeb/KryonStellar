@@ -86,7 +86,6 @@ See the audit report: §3 lists 21 documentation inaccuracies corrected; §4 lis
 | Gap | Reason |
 | --- | --- |
 | Live on-chain parameters (fee config, funding config, OI policy, reward bps, registered markets, installed WASM hashes) | Not determinable from the repository; documentation states how to read them |
-| Public site URL | The README links `kryonprotocol.vercel.app`, while the hosting documents describe a VM behind Cloudflare Tunnel; the current public hostname could not be verified |
 | Old documentation URLs (`/docs/agents/...`, `/docs/architecture/...`) | No redirect plugin is installed; adding `@docusaurus/plugin-client-redirects` would require a new dependency |
 | `@kryon/sdk` and conformance vectors | Referenced by the old bot guide; not in this repository or on npm |
 | Runbooks under `kryon-protocol/infra` | Indexed but not rewritten; several still describe the retired mainnet fleet |

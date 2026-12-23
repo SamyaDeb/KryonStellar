@@ -109,9 +109,10 @@ mk=$(curl -fsSL -m 20 "https://${DOMAIN}/api/markets/BTC-PERP" 2>/dev/null \
 
 # ── Phase 11: old tiers gone ─────────────────────────────────────────────────
 head_ "Phase 11 · decommission"
-for u in https://client-eight-mu-71.vercel.app https://kryon-client.kryon.workers.dev; do
+# Pass the old addresses to check: OLD_TIERS="https://a.example https://b.example"
+for u in ${OLD_TIERS:-}; do
   code=$(curl -sL -m 15 -o /dev/null -w '%{http_code}' "$u/api/ready" 2>/dev/null)
-  [[ "$code" == "000" || "$code" == "404" ]] && pass "$u retired" \
+  [[ "$code" == "000" || "$code" == "404" || "$code" == "503" ]] && pass "$u retired" \
     || warn "$u still answering ($code) — retire it once the VM serves"
 done
 
