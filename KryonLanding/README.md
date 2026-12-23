@@ -8,7 +8,7 @@ The [Next.js client](../client/next.config.ts) serves this page at `/`. Vite bui
 | --- | --- | --- |
 | Opening | Trade XLM perpetuals on Stellar Testnet using USDC, with up to 10× leverage on XLM-PERP. | Open the terminal or read the docs. |
 | Protocol | One signature can cover several fills. The order book matches by price and time. Soroban checks margin and settles each fill. | Review the five trading mechanics. |
-| Portfolio | The chart illustrates how a position affects balance, equity and available margin. All values are examples. | Open the actual portfolio or trade XLM-PERP. |
+| Terminal | A preview of the trading terminal. The order book comes from `/api/markets/1` and says so; with too few quotes, or without the API, it shows a moving sample labelled “Sample order book”. The candles are hourly XLM prices from Binance. | Open the terminal. |
 | Ecosystem | Varial signs orders, TradingView displays charts, Reflector provides a price cross-check and Soroban handles settlement. | Explore the linked tools. |
 | Trader reviews | Six illustrative posts describe trading on Kryon. Replace them with approved trader quotes and corresponding ratings when available. | Launch the app. |
 

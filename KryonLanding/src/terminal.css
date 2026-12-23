@@ -1,0 +1,485 @@
+.terminal {
+  --up: #42e783;
+  --down: #ff5d5d;
+  --rule: #a6adff1f;
+  font-size: 12.5rem;
+}
+.t-screen {
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--bezel));
+  /* A dark seam, so the screen sits inside the bezel. */
+  box-shadow:
+    0 0 0 1px #04050e,
+    0 0 0 2px #a6adff1a;
+  display: grid;
+  grid-template:
+    'nav nav nav' 56rem
+    'market book entry' 44rem
+    'tools book entry' 38rem
+    'chart book entry' 1fr
+    'positions positions entry' 112rem / 1fr 236rem 274rem;
+  background: #0b0d19;
+}
+.t-screen > div {
+  min-width: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.t-screen > .t-entry,
+.t-screen > .t-positions {
+  border-bottom: 0;
+}
+.terminal b,
+.terminal strong {
+  font-weight: 600;
+  color: #f1f2ff;
+}
+.terminal .up {
+  color: var(--up);
+}
+.terminal .down {
+  color: var(--down);
+}
+.terminal .on {
+  color: #f1f2ff;
+}
+.t-nav {
+  grid-area: nav;
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  padding: 0 16rem;
+  color: #a6abca;
+  background: linear-gradient(110deg, #17183a, #0d0f20 45%, #161832);
+}
+.t-nav .brand {
+  height: 19rem;
+  margin-right: 14rem;
+}
+.t-nav > a:not(.btn) {
+  padding: 8rem 12rem;
+  border-radius: 7rem;
+}
+.t-nav > a.on {
+  background: linear-gradient(175deg, #262954, #1d2146);
+  box-shadow: inset 0 0 0 1px #969fff47;
+}
+.t-feed {
+  margin-left: auto;
+  margin-right: 10rem;
+  display: flex;
+  align-items: center;
+  gap: 7rem;
+  height: 27rem;
+  padding: 0 11rem;
+  border: 1px solid var(--line);
+  border-radius: 7rem;
+  font-size: 11.5rem;
+  white-space: nowrap;
+}
+.t-feed:before {
+  content: '';
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: #8e93b8;
+}
+.t-feed.live {
+  color: var(--up);
+  border-color: #42e7834d;
+}
+.t-feed.live:before {
+  background: var(--up);
+  animation: feed 1.4s infinite alternate;
+}
+@keyframes feed {
+  to {
+    opacity: 0.25;
+  }
+}
+.dash .t-nav .btn {
+  height: 34rem;
+  font-size: 12.5rem;
+  padding-inline: 17rem;
+}
+.t-market {
+  grid-area: market;
+  display: flex;
+  align-items: center;
+  gap: 13rem;
+  padding: 0 16rem;
+}
+.t-market strong {
+  font-size: 14.5rem;
+}
+.t-market strong span {
+  color: #7f84a6;
+  margin: 0 3rem;
+}
+.t-market em {
+  font-style: normal;
+  font-size: 10rem;
+  padding: 3rem 6rem;
+  border: 1px solid var(--line);
+  border-radius: 5rem;
+}
+.t-market > b {
+  font-size: 15rem;
+  font-variant-numeric: tabular-nums;
+}
+.t-market dl {
+  display: flex;
+  gap: 24rem;
+  margin-left: 14rem;
+}
+.t-market dt {
+  font-size: 9.5rem;
+  color: #8e93b8;
+}
+.t-market dd {
+  margin-top: 3rem;
+  font-size: 11.5rem;
+  font-weight: 600;
+  color: #f1f2ff;
+  font-variant-numeric: tabular-nums;
+}
+.t-tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 14rem;
+  color: #a6abca;
+}
+.t-tools span {
+  padding: 5rem 8rem;
+}
+.t-tools .on {
+  border-radius: 6rem;
+  background: #262954;
+  box-shadow: inset 0 0 0 1px #969fff47;
+}
+.t-tools svg:nth-of-type(2) {
+  margin-left: auto;
+  margin-right: 9rem;
+}
+.t-chart {
+  grid-area: chart;
+  min-height: 0;
+  background: #090a14;
+}
+.t-candles {
+  width: 100%;
+  height: 100%;
+}
+.t-candles text {
+  font-size: 10.5px;
+  fill: #a6abca;
+}
+.t-candles .now {
+  fill: white;
+  font-weight: 600;
+}
+.t-book {
+  grid-area: book;
+  border-left: 1px solid var(--rule);
+  overflow: hidden;
+}
+.t-tabs {
+  display: flex;
+  height: 44rem;
+  border-bottom: 1px solid var(--rule);
+}
+.t-tabs button {
+  flex: 1;
+  font-weight: 600;
+  color: #8e93b8;
+}
+.t-tabs [aria-pressed='true'] {
+  color: #f1f2ff;
+  box-shadow: inset 0 -2px #858aff;
+}
+.t-tabs button:focus-visible {
+  outline-offset: -4px;
+}
+.t-levels {
+  font: 500 11rem/1 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.t-head,
+.t-row,
+.t-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 0 6rem;
+  margin: 0 7rem;
+}
+:is(.t-head, .t-row, .t-spread) > span:not(:first-child) {
+  text-align: right;
+}
+.t-head {
+  height: 29rem;
+  font-size: 9.5rem;
+  color: #9fb0c9;
+}
+.t-row {
+  position: relative;
+  height: 20rem;
+  margin-block: 1rem;
+  border-radius: 4rem;
+  overflow: hidden;
+  color: #e3e6f7;
+}
+.t-row > b,
+.t-row > span {
+  position: relative;
+}
+.terminal .ask b {
+  color: var(--down);
+}
+.terminal .bid b {
+  color: var(--up);
+}
+.t-row > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4rem;
+  transition: width 0.45s var(--ease);
+}
+.ask i {
+  background: #c7434357;
+}
+.bid i {
+  background: #369c5b52;
+}
+.t-row > u {
+  position: absolute;
+  inset: 0;
+  background: #cfd4ff;
+  opacity: 0;
+  animation: flash 0.6s ease-out;
+}
+@keyframes flash {
+  from {
+    opacity: 0.2;
+  }
+}
+.t-spread {
+  height: 31rem;
+  margin: 3rem 0;
+  padding: 0 13rem;
+  background: #171a33;
+  color: #f1f2ff;
+  font-weight: 600;
+}
+.t-spread span:nth-child(2) {
+  text-align: center;
+}
+.t-tape b {
+  font-weight: 500;
+}
+.t-entry {
+  grid-area: entry;
+  border-left: 1px solid var(--rule);
+  padding: 13rem 14rem;
+  background: #0f1122;
+  color: #b1b5ce;
+}
+.t-entry p {
+  display: flex;
+  justify-content: space-between;
+  margin: 12rem 0;
+}
+.t-sides,
+.t-types,
+.t-marks {
+  display: flex;
+}
+.t-sides {
+  border: 1px solid var(--line);
+  border-radius: 8rem;
+  overflow: hidden;
+}
+.t-sides span {
+  flex: 1;
+  text-align: center;
+  padding: 11rem 0;
+  font-weight: 600;
+}
+.t-sides span:first-child {
+  color: white;
+  background: linear-gradient(#1f8a50, #17703f);
+}
+.t-types {
+  margin-top: 11rem;
+}
+.t-types span {
+  padding: 8rem 16rem;
+  border-radius: 7rem;
+}
+.t-types .on {
+  background: #262954;
+  box-shadow: inset 0 0 0 1px #969fff47;
+}
+.t-size {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 7rem;
+  padding: 12rem;
+  border: 1px solid #969fff33;
+  border-radius: 9rem;
+  background: #171a33;
+}
+.terminal .t-size b {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 15rem;
+  color: #7f84a6;
+}
+.t-size span {
+  grid-row: 3;
+  justify-self: start;
+  padding: 5rem 11rem;
+  border: 1px solid var(--line);
+  border-radius: 6rem;
+  color: white;
+}
+.t-size small {
+  grid-row: 3;
+  font-size: 11rem;
+}
+.t-slider {
+  position: relative;
+  height: 3rem;
+  margin-right: 12rem;
+  border-radius: 3rem;
+  background: #858aff;
+}
+.t-slider:after {
+  content: '';
+  position: absolute;
+  right: -12rem;
+  top: -5rem;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 50%;
+  background: #a5afff;
+}
+.t-marks {
+  justify-content: space-between;
+  margin: 12rem 0 16rem;
+  font-size: 10rem;
+}
+.t-entry .btn {
+  width: 100%;
+}
+.t-summary {
+  margin-top: 14rem;
+  padding: 1rem 12rem;
+  border-radius: 9rem;
+  background: #171a33;
+  font-size: 12rem;
+}
+.t-summary p {
+  margin: 10rem 0;
+}
+.t-positions {
+  grid-area: positions;
+}
+.t-positions > div {
+  display: flex;
+  align-items: center;
+  gap: 24rem;
+  height: 42rem;
+  padding: 0 16rem;
+  border-bottom: 1px solid var(--rule);
+  color: #b1b5ce;
+}
+.t-positions .on {
+  line-height: 42rem;
+  box-shadow: inset 0 -2px #858aff;
+}
+.t-positions em {
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+  margin-left: auto;
+  padding: 5rem 10rem;
+  border: 1px solid var(--line);
+  border-radius: 6rem;
+  font-style: normal;
+  font-size: 11.5rem;
+}
+.t-positions > p {
+  text-align: center;
+  padding-top: 24rem;
+  color: #9a9fc0;
+}
+
+/* On a phone the whole terminal would shrink to an unreadable size, so keep the
+   price, chart and order book at full size and leave the rest to the real thing. */
+@media (max-width: 850px) {
+  .dash-space:has(.terminal) {
+    height: auto;
+  }
+  .dash.terminal {
+    width: 100%;
+    height: auto;
+    scale: none;
+    --bezel: 6rem;
+    --radius: 24rem;
+  }
+  .t-screen {
+    height: auto;
+    grid-template:
+      'nav' 58rem
+      'market' 54rem
+      'chart' 250rem
+      'book' auto / 1fr;
+  }
+  .t-tools,
+  .t-entry,
+  .t-positions,
+  .t-nav > a:not(.btn) {
+    display: none;
+  }
+  .t-book {
+    border-left: 0;
+    padding-bottom: 8rem;
+  }
+  .t-levels {
+    font-size: 12.5rem;
+  }
+  .t-head {
+    font-size: 11rem;
+  }
+  .t-row {
+    height: 24rem;
+  }
+  .t-nav {
+    padding: 0 12rem;
+  }
+  .t-nav .brand {
+    height: 16rem;
+    margin: 0;
+  }
+  .dash .t-nav .btn {
+    padding-inline: 12rem;
+  }
+  .t-feed {
+    margin-right: 4rem;
+    padding: 0 8rem;
+  }
+  .t-market {
+    gap: 9rem;
+    padding: 0 12rem;
+  }
+  .t-market dl {
+    gap: 14rem;
+    margin-left: auto;
+  }
+  .t-market dl div:not(:last-child) {
+    display: none;
+  }
+}

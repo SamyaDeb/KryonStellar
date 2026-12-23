@@ -10,6 +10,7 @@
     "prebuild": "npm run landing:install && npm run landing:build && npm run passkeys:install && npm run passkeys:build",
     "build": "next build",
     "start": "next start",
+    "dev:maker": "tsx --env-file=.env.local scripts/local-market-maker.ts",
     "docs:build": "npm --prefix ../docs run build && rm -rf public/docs && cp -r ../docs/build public/docs",
     "lint": "eslint",
     "dev:oracle": "tsx --env-file=.env.local scripts/oracle-keeper.ts",

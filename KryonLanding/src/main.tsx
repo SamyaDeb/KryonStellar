@@ -11,6 +11,7 @@ import './opening.css'
 import './footer.css'
 import './program.css'
 import './platform.css'
+import './terminal.css'
 import './responsive.css'
 
 function App() {

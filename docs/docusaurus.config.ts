@@ -5,7 +5,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 const config: Config = {
   title: "Kryon Protocol",
   tagline: "Decentralised perpetual futures on Stellar / Soroban",
-  favicon: "img/kryon.svg",
+  favicon: "img/favicon.svg",
 
   // Served from the same deployment as the trading client, under /docs.
   url: "https://client-eight-mu-71.vercel.app",
