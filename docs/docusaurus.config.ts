@@ -5,7 +5,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 const config: Config = {
   title: "Kryon Protocol",
   tagline: "Decentralised perpetual futures on Stellar / Soroban",
-  favicon: "img/favicon.png",
+  favicon: "img/kryon.svg",
 
   // Served from the same deployment as the trading client, under /docs.
   url: "https://client-eight-mu-71.vercel.app",
@@ -46,13 +46,12 @@ const config: Config = {
   ],
 
   themeConfig: {
-    colorMode: { defaultMode: "dark", respectPrefersColorScheme: true },
+    colorMode: { defaultMode: "dark", respectPrefersColorScheme: false },
     navbar: {
-      title: "KRYON",
       // Clicking the logo / KRYON wordmark returns to the landing page (site
       // root), not the docs home. `href` is emitted as-is, so it escapes the
       // /docs/ baseUrl prefix. target _self keeps it in the same tab.
-      logo: { alt: "Kryon", src: "img/logo.png", width: 44, height: 44, href: "/", target: "_self" },
+      logo: { alt: "Kryon", src: "img/wordmark.svg", width: 104, height: 21, href: "/", target: "_self" },
       items: [
         { type: "docSidebar", sidebarId: "docs", position: "left", label: "Documentation" },
         { href: "https://github.com/SamyaDeb/KryonStellar", label: "GitHub", position: "right" },
@@ -60,6 +59,7 @@ const config: Config = {
     },
     footer: {
       style: "dark",
+      logo: { alt: "Kryon", src: "img/wordmark.svg", width: 124, height: 25, href: "/", target: "_self" },
       links: [
         {
           title: "Protocol",
