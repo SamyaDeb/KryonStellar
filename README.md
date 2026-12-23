@@ -224,7 +224,7 @@ repository.
 GitHub Actions workflows (`.github/workflows/`):
 
 - **`ci.yml`**: client lint, typecheck, `npm audit`, production gate, build, plus protocol Rust checks on PRs and pushes to `main`
-- **`deploy-production.yml`**: on pushes to `main` (paths `client/**`, `KryonLanding/**`, `docs/**`), runs a readiness gate, then deploys to the services VM over SSH and checks `/api/ready?network=testnet`
+- **`deploy-production.yml`**: on pushes to `main` (paths `client/**`, `KryonLanding/**`, `docs/**`), runs lint, the production gate, typecheck and unit tests, then builds the site and releases it to the web VM over SSH. The new build must pass a preview on the VM before it is swapped in, and the previous one is restored if the site is unhealthy
 - **`preflight.yml`**: manual gate (type `testnet`) that builds with the production env and runs `production:gate --runtime`, which requires the app/WS URLs, database, settlement key and Redis
 - **`production-validation.yml`**: manual (type `production`); validates the live app: security headers, readiness, core APIs, websocket reconnect storms, market-data soak, and required E2E evidence links
 - **`codeql.yml`** + **`dependency-review.yml`** + Dependabot: static security analysis and weekly dependency updates
@@ -234,7 +234,7 @@ GitHub Actions workflows (`.github/workflows/`):
 
 | Workflow | Variables | Secrets |
 | --- | --- | --- |
-| `deploy-production.yml` | `NEXT_PUBLIC_APP_URL` | `VM_SSH_KEY`, `VM_HOST`, `VM_USER`, optional `VM_HOST_KEY` |
+| `deploy-production.yml` | optional `NEXT_PUBLIC_PRIVY_APP_ID` | `VM_SSH_KEY` (`production` environment) |
 | `preflight.yml` | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_WS_URL`, `NEXT_PUBLIC_ACTIVE_MARKETS` | `DATABASE_URL`, `MATCHER_OPERATOR_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
 | `production-validation.yml` | live-validation URLs and market id (see the workflow) | none |
 

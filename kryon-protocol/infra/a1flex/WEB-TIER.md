@@ -228,8 +228,8 @@ Kryon, one of them permanently 503.
 - [ ] Vercel → project → Settings → **Delete** (or at minimum remove the
       `kryonprotocol.live` domain assignment)
 - [ ] `npx wrangler delete kryon-client` for the Workers deployment
-- [ ] Disable the `deploy-production.yml` GitHub workflow — it still pushes to
-      Workers on every merge to `main` and will resurrect the dead tier
+- [ ] Add `VM_SSH_KEY` to the GitHub `production` environment so
+      `deploy-production.yml` releases every merge to `main`
 - [ ] Rotate the credentials that were pasted into chat transcripts: the
       Cloudflare API token and the Upstash REST token
 - [ ] Terminate the micro instance (`92.4.91.30`) — **last**, and only once

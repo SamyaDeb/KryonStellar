@@ -1,21 +1,18 @@
 name: deploy-production
 
-# Deploys the trading client to the services VM after a push to main, but ONLY
-# after the readiness gate (lint, typecheck, build) passes.
+# Releases the site to kryonprotocol.live after a push to main, but ONLY after
+# lint, the production gate, typecheck and unit tests pass.
 #
-# WHY NOT VERCEL ANY MORE
-# -----------------------
-# Postgres lives on the services VM and listens on loopback only. A serverless
-# web tier cannot reach it — no route to the box, and no static egress IP to
-# allowlist even if 5432 were opened. Vercel and Cloudflare Workers both served
-# `503 readiness_unavailable` on every database route for exactly that reason.
-# The app now runs on the VM itself behind a Cloudflare Tunnel, so the database
-# is a loopback call again. See kryon-protocol/infra/a1flex/WEB-TIER.md.
+# The build runs here because the web box has 945MB of memory and cannot compile
+# Next.js. The release itself is kryon-protocol/infra/a1flex/ship-web-tier.sh:
+# it previews the new bundle on the box, swaps it in, and restores the previous
+# one if the site is unhealthy. Database credentials stay on the box.
 #
-# Required environment secrets: VM_SSH_KEY (private key), VM_HOST, VM_USER.
-# The deploy job is skipped cleanly when they are absent, so this workflow is
-# safe to merge before the VM cutover is finished.
+# Required secret in the `production` environment: VM_SSH_KEY, a private key that
+# can log in to the web box. A missing key FAILS the run: it used to be skipped
+# with a green tick, which hid that nothing was being deployed.
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -23,6 +20,8 @@ on:
       - "KryonLanding/**"
       - "kryon-protocol/infra/passkey-spike/**"
       - "docs/**"
+      - "kryon-protocol/infra/a1flex/ship-web-tier.sh"
+      - "kryon-protocol/infra/a1flex/web-tier.known_hosts"
       - ".github/workflows/deploy-production.yml"
       - ".github/actions/setup-client/**"
 
@@ -37,7 +36,7 @@ permissions:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # Gate: identical checks to CI so we never promote a broken build.
+  # Gate: the same checks as CI. The build itself happens in the deploy job.
   # ---------------------------------------------------------------------------
   gate:
     name: readiness gate
@@ -64,91 +63,67 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      - name: Build
-        run: npm run build
+      - name: Unit tests
+        run: npm test
 
   # ---------------------------------------------------------------------------
-  # Deploy: build and restart on the services VM, over SSH.
+  # Deploy: build here, then preview, swap and verify on the web box over SSH.
   # ---------------------------------------------------------------------------
   deploy:
     name: vm production deploy
     needs: gate
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment:
       name: production
-      url: ${{ vars.NEXT_PUBLIC_APP_URL }}
-    env:
-      VM_HOST: ${{ secrets.VM_HOST }}
-      VM_USER: ${{ secrets.VM_USER }}
+      url: https://kryonprotocol.live
     steps:
-      - name: Check deploy secrets
-        id: check
+      - name: Check the deploy key
+        env:
+          VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
         run: |
-          if [ -z "${{ secrets.VM_SSH_KEY }}" ] || [ -z "$VM_HOST" ] || [ -z "$VM_USER" ]; then
-            echo "::notice::VM_SSH_KEY / VM_HOST / VM_USER not set — skipping deploy."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
+          if [ -z "$VM_SSH_KEY" ]; then
+            echo "::error::VM_SSH_KEY is not set in the production environment. The live site was NOT updated."
+            exit 1
           fi
 
-      - name: Configure SSH
-        if: steps.check.outputs.ready == 'true'
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup
+        uses: ./.github/actions/setup-client
+
+      # NEXT_PUBLIC_* values are inlined into the browser bundle, so they come
+      # from the committed production file rather than from repository variables.
+      # The optional Privy app ID is public and is the one exception.
+      - name: Load production build settings
+        env:
+          PRIVY_APP_ID: ${{ vars.NEXT_PUBLIC_PRIVY_APP_ID }}
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/deploy.key
-          chmod 600 ~/.ssh/deploy.key
-          # Pin the host key instead of accepting blindly: this key can restart
-          # the process that serves real positions, so a MITM here is not a
-          # theoretical concern.
-          if [ -n "${{ secrets.VM_HOST_KEY }}" ]; then
-            printf '%s\n' "${{ secrets.VM_HOST_KEY }}" > ~/.ssh/known_hosts
-          else
-            echo "::warning::VM_HOST_KEY not set — falling back to TOFU for this connection."
-            ssh-keyscan -H "$VM_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          grep -E '^NEXT_PUBLIC_[A-Z_]+=' client/.env.production.example >> "$GITHUB_ENV"
+          if [ -n "$PRIVY_APP_ID" ]; then
+            echo "NEXT_PUBLIC_PRIVY_APP_ID=$PRIVY_APP_ID" >> "$GITHUB_ENV"
           fi
-          chmod 600 ~/.ssh/known_hosts
 
-      # The VM builds its own bundle. NEXT_PUBLIC_* values are inlined into the
-      # client bundle by static textual substitution at build time, so a bundle
-      # built in CI would carry the runner's env — which is how a compiled chunk
-      # once shipped testnet contract addresses to a mainnet deployment.
-      - name: Deploy
-        if: steps.check.outputs.ready == 'true'
-        run: |
-          ssh -i ~/.ssh/deploy.key -o BatchMode=yes "$VM_USER@$VM_HOST" \
-            'set -euo pipefail
-             cd ~/kryon
-             # REFUSE to reset over local modifications. The VM has historically
-             # carried fixes that never reached git — the PUBLISH_TIME_BACKDATE_SECS
-             # fix and the lib/sql.ts Postgres shim among them. A blind
-             # `reset --hard` would silently revert the running keepers to code
-             # whose every oracle publish fails with Error(Contract, #6), and
-             # which cannot talk to the local database at all.
-             if [ -n "$(git status --porcelain)" ]; then
-               echo "::error::Working tree on the VM is dirty. Commit and push those"
-               echo "changes before deploying, or they will be destroyed:"
-               git status --short
-               exit 1
-             fi
-             git fetch --all --prune
-             git reset --hard origin/main
-             bash kryon-protocol/infra/a1flex/setup-web-tier.sh'
+      - name: Build docs
+        working-directory: client
+        run: npm --prefix ../docs ci --no-audit --no-fund && npm run docs:build
 
-      - name: Verify the deployed site
-        if: steps.check.outputs.ready == 'true'
+      - name: Build site
+        working-directory: client
+        run: npm run build
+
+      # The key is written only now, after every dependency script has run.
+      - name: Release
+        env:
+          VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+          SKIP_BUILD: "1"
         run: |
-          url="${{ vars.NEXT_PUBLIC_APP_URL }}"
-          [ -n "$url" ] || { echo "::error::NEXT_PUBLIC_APP_URL var not set"; exit 1; }
-          # Kryon serves testnet only. Kept as a loop so a network added back
-          # later is one word here.
-          for net in testnet; do
-            body=$(curl -fsS -m 20 "$url/api/ready?network=$net") || {
-              echo "::error::$net readiness request failed"; exit 1; }
-            echo "$net → $body"
-            case "$body" in
-              *'"ok":true'*) ;;
-              *) echo "::error::$net not ready after deploy"; exit 1 ;;
-            esac
-          done
-          { echo "### ✅ Production deploy (VM)"; echo "$url"; } >> "$GITHUB_STEP_SUMMARY"
+          export KEY="$RUNNER_TEMP/deploy.key"
+          trap 'rm -f "$KEY"' EXIT
+          (umask 077 && printf '%s\n' "$VM_SSH_KEY" > "$KEY")
+          bash kryon-protocol/infra/a1flex/ship-web-tier.sh
+          echo "Released ${GITHUB_SHA::7} to https://kryonprotocol.live" >> "$GITHUB_STEP_SUMMARY"

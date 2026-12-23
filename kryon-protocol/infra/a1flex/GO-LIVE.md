@@ -414,9 +414,8 @@ Only after Phase 9 passes. Two deployments answering for Kryon, one permanently
 - [ ] 🧑 Vercel → project → Settings → **Delete** (or at least remove the
       `kryonprotocol.live` domain assignment)
 - [ ] 🧑 `npx wrangler delete kryon-client`
-- [ ] 🧑 Add `VM_HOST`, `VM_USER`, `VM_SSH_KEY`, `VM_HOST_KEY` to the GitHub
-      `production` environment so `deploy-production.yml` deploys to the VM.
-      Until they exist the deploy job skips cleanly.
+- [ ] 🧑 Add `VM_SSH_KEY` to the GitHub `production` environment so
+      `deploy-production.yml` deploys to the VM. Without it the deploy job fails.
 - [ ] 🧑 **Rotate the credentials that were pasted into chat transcripts:** the
       Cloudflare API token and the Upstash REST token.
 - [ ] 🧑 Terminate the micro instance `92.4.91.30` — **last**, and only once the
@@ -429,11 +428,11 @@ Only after Phase 9 passes. Two deployments answering for Kryon, one permanently
 **Redeploy** — push to `main` and CI does it, or by hand:
 
 ```bash
-cd ~/kryon && git pull
-bash kryon-protocol/infra/a1flex/setup-web-tier.sh
+bash kryon-protocol/infra/a1flex/ship-web-tier.sh   # from your own machine
 ```
 
-A failed build leaves the previous bundle serving; `next start` never compiles.
+A failed build or preview leaves the live bundle untouched, and a release that
+fails its health check is rolled back.
 
 **Watch:**
 
