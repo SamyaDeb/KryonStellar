@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { NetworkProvider } from "@/features/network/NetworkContext";
 import type { NetworkId } from "@/config";
+import { WalletManager } from "@/features/wallet/components/WalletManager";
 import { useState } from "react";
 
 export function Providers({ network, children }: { network: NetworkId; children: React.ReactNode }) {
@@ -34,6 +35,7 @@ export function Providers({ network, children }: { network: NetworkId; children:
         <QueryClientProvider client={client}>
           <TooltipProvider delay={300}>
             {children}
+            <WalletManager />
             <Toaster position="bottom-right" theme="dark" />
           </TooltipProvider>
         </QueryClientProvider>

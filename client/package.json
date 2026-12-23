@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "landing:install": "npm --prefix ../KryonLanding ci --include=dev --no-audit --no-fund",
+    "landing:build": "npm --prefix ../KryonLanding run build -- --base /landing/ --outDir ../client/public/landing --emptyOutDir",
+    "predev": "(test -x ../KryonLanding/node_modules/.bin/vite || npm run landing:install) && npm run landing:build && (test -x ../kryon-protocol/infra/passkey-spike/node_modules/.bin/esbuild || npm run passkeys:install) && npm run passkeys:build",
     "dev": "next dev",
+    "prebuild": "npm run landing:install && npm run landing:build && npm run passkeys:install && npm run passkeys:build",
     "build": "next build",
     "start": "next start",
     "docs:build": "npm --prefix ../docs run build && rm -rf public/docs && cp -r ../docs/build public/docs",
@@ -27,14 +31,18 @@
     "drill:liquidation": "tsx --env-file=.env.local scripts/liquidation-drill.ts",
     "governance:handover": "tsx --env-file=.env.local scripts/governance-handover.ts",
     "risk:params": "tsx --env-file=.env.local scripts/set-risk-params.ts",
-    "contracts:upgrade": "tsx scripts/upgrade-contracts.ts"
+    "contracts:upgrade": "tsx scripts/upgrade-contracts.ts",
+    "passkeys:install": "npm --prefix ../kryon-protocol/infra/passkey-spike ci --no-audit --no-fund",
+    "passkeys:build": "npm --prefix ../kryon-protocol/infra/passkey-spike run build:terminal"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
     "@neondatabase/serverless": "^1.1.0",
+    "@privy-io/react-auth": "^3.54.0",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^15.1.0",
     "@tanstack/react-query": "^5.100.14",
+    "buffer": "^6.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.17.0",
@@ -68,6 +76,10 @@
   },
   "overrides": {
     "axios": "1.16.1",
-    "postcss": "8.5.15"
+    "es-toolkit": "^1.53.1",
+    "postcss": "8.5.15",
+    "@reown/appkit-wallet": {
+      "zod": "^4.6.6"
+    }
   }
 }

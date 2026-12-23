@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passkey funding · Kryon Testnet</title>
+<link rel="stylesheet" href="/onboarding/style.css">
+<script type="module" src="/onboarding/app.js"></script>
+<header><a href="/" class="brand">Kryon</a><span>Stellar Testnet</span><a href="/onboarding/demo">Verify a testnet trade</a><a href="/trade/XLM-PERP">Trade XLM-PERP</a></header>
+<main>
+  <div class="intro"><h1>Fund your trading account</h1><p>Create a Stellar wallet with your device passkey, then authorize a test USDC transfer to the prepared Kryon trading account.</p></div>
+  <div class="accounts">
+    <section aria-labelledby="wallet-heading"><div class="step">1 / Passkey wallet</div><h2 id="wallet-heading">Your wallet</h2><output id="wallet">Create a wallet to get its address.</output><div class="actions"><button id="create" disabled>Create passkey wallet</button><button id="reconnect" class="secondary" disabled>Reconnect passkey</button></div><a id="deployment" hidden>Wallet deployment receipt</a></section>
+    <section aria-labelledby="recipient-heading"><div class="step">2 / XLM-PERP</div><h2 id="recipient-heading">Trading account</h2><output id="recipient">Open your testnet invite to see the destination.</output><p id="amount"></p><div class="actions"><button class="secondary" id="balance" disabled>Check wallet funding</button><button id="send" disabled>Authorize transfer</button></div><a id="transfer" hidden>Transfer receipt</a></section>
+  </div>
+  <p id="status" role="status" aria-live="polite">Checking invitation…</p>
+  <p class="note">This pilot uses a prepared testnet trading account. Trading in the terminal is signed with Freighter. The passkey authorizes the funding transfer.</p>
+</main>
+</html>

@@ -13,7 +13,7 @@ import {
 } from "@/lib/stellar/collateral";
 import { humanToAmount, amountToHuman } from "@/lib/format";
 import { SETTLEMENT_ASSET, STELLAR_EXPERT_URL, NETWORK_LABEL } from "@/config";
-import { isOnExpectedNetwork } from "@/lib/stellar/freighter";
+import { isOnExpectedNetwork } from "@/lib/stellar/signer";
 import { AssetLogo } from "@/components/common/AssetLogos";
 import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,14 +21,14 @@ import { X } from "lucide-react";
 
 export function DepositWithdrawDialog({
   triggerLabel = "Deposit / Withdraw",
-  triggerClassName = "min-h-9 py-2 text-xs leading-tight rounded-[6px] border border-[#334155] bg-[#212128] hover:border-[#475569] text-[#f5f5f5] px-3 max-w-[100px] text-center transition-colors",
+  triggerClassName = "min-h-9 py-2 text-xs leading-tight rounded-[6px] border border-input bg-card hover:border-ring/60 text-foreground px-3 max-w-[100px] text-center transition-colors",
   defaultTab = "deposit",
 }: {
   triggerLabel?: string;
   triggerClassName?: string;
   defaultTab?: "deposit" | "withdraw";
 } = {}) {
-  const { address, setWrongNetwork } = useWalletStore();
+  const { address, setWrongNetwork, openLogin } = useWalletStore();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"deposit" | "withdraw">(defaultTab);
@@ -101,7 +101,7 @@ export function DepositWithdrawDialog({
     setAmount(parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned);
   }
 
-  /** Opens the trustline in Freighter, then re-checks so the form unlocks. */
+  /** Opens the trustline with the active wallet, then re-checks so the form unlocks. */
   async function onAddTrustline() {
     if (!address || !asset) return;
     const onCorrectNetwork = await isOnExpectedNetwork();
@@ -185,12 +185,12 @@ export function DepositWithdrawDialog({
     (tab === "deposit" && walletBalanceHuman !== null && amt > walletBalanceHuman);
   const pill = (active: boolean) =>
     `rounded-[8px] py-2 text-[13px] font-semibold transition-colors ${
-      active ? "bg-[#212128] text-[#f5f5f5]" : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+      active ? "active-control" : "text-muted-foreground hover:text-foreground"
     }`;
 
   return (
     <>
-      <button onClick={() => { setTab(defaultTab); setOpen(true); }} className={triggerClassName}>
+      <button onClick={() => { if (!address) return openLogin(); setTab(defaultTab); setOpen(true); }} className={triggerClassName}>
         {triggerLabel}
       </button>
 
@@ -202,24 +202,24 @@ export function DepositWithdrawDialog({
               onClick={() => setOpen(false)}
             />
             <div
-              className="relative max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-[#334155] bg-[#19191A] text-[#f5f5f5] shadow-[0_20px_60px_rgba(0,0,0,.6)] sm:w-[380px] sm:rounded-xl"
+              className="terminal-panel relative max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-input bg-background text-foreground shadow-[0_20px_60px_rgba(0,0,0,.6)] sm:w-[380px] sm:rounded-xl"
               style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
             >
               <div className="p-5">
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[17px] font-bold text-[#f5f5f5]">Collateral</h2>
+                  <h2 className="text-[17px] font-bold text-foreground">Collateral</h2>
                   <button
                     onClick={() => setOpen(false)}
                     aria-label="Close"
-                    className="w-7 h-7 grid place-items-center rounded-[6px] text-[#a3a3a3] hover:text-[#f5f5f5] hover:bg-[#212128] transition-colors"
+                    className="w-7 h-7 grid place-items-center rounded-[6px] text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
                   >
                     <X size={16} />
                   </button>
                 </div>
 
                 {/* Tabs */}
-                <div className="mt-4 grid grid-cols-2 gap-1 rounded-[10px] border border-[#334155] bg-[#212128] p-1">
+                <div className="mt-4 grid grid-cols-2 gap-1 rounded-[10px] border border-input bg-card p-1">
                   <button className={pill(tab === "deposit")} onClick={() => setTab("deposit")}>Deposit</button>
                   <button className={pill(tab === "withdraw")} onClick={() => setTab("withdraw")}>Withdraw</button>
                 </div>
@@ -233,8 +233,8 @@ export function DepositWithdrawDialog({
                         onClick={() => { setAssetCode(a.code); setAmount(""); }}
                         className={`flex flex-1 items-center justify-center gap-1.5 rounded-[10px] border px-3 py-2 text-[13px] font-semibold transition-colors ${
                           a.code === assetCode
-                            ? "border-[#e2a9f1] bg-[#212128] text-[#f5f5f5]"
-                            : "border-[#334155] bg-[#19191A] text-[#a3a3a3] hover:text-[#f5f5f5]"
+                            ? "border-ring bg-card text-foreground"
+                            : "border-input bg-background text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         <AssetLogo symbol={a.code} size={15} />
@@ -245,20 +245,20 @@ export function DepositWithdrawDialog({
                 )}
 
                 {/* Amount panel */}
-                <div className="mt-4 rounded-[12px] border border-[#334155] bg-[#212128] p-4">
-                  <div className="mb-2 flex items-center justify-between text-[12px] text-[#a3a3a3]">
+                <div className="mt-4 rounded-[12px] border border-input bg-card p-4">
+                  <div className="mb-2 flex items-center justify-between text-[12px] text-muted-foreground">
                     <span>Amount</span>
                     {tab === "deposit" && walletBalanceHuman !== null && (
                       <div className="flex items-center gap-2 text-[11.5px]">
                         <button
                           onClick={() => setAmount((walletBalanceHuman / 2).toFixed(2))}
-                          className="rounded-full bg-[#212128] border border-[#334155] px-2.5 py-0.5 font-semibold text-[#a3a3a3] hover:text-[#f5f5f5] transition-colors"
+                          className="rounded-full bg-card border border-input px-2.5 py-0.5 font-semibold text-muted-foreground hover:text-foreground transition-colors"
                         >
                           50%
                         </button>
                         <button
                           onClick={() => setAmount(walletBalanceHuman.toFixed(2))}
-                          className="rounded-full bg-[#212128] border border-[#334155] px-2.5 py-0.5 font-semibold text-[#a3a3a3] hover:text-[#f5f5f5] transition-colors"
+                          className="rounded-full bg-card border border-input px-2.5 py-0.5 font-semibold text-muted-foreground hover:text-foreground transition-colors"
                         >
                           Max
                         </button>
@@ -268,13 +268,13 @@ export function DepositWithdrawDialog({
                       <div className="flex items-center gap-2 text-[11.5px]">
                         <button
                           onClick={() => setAmount((balanceHuman / 2).toFixed(2))}
-                          className="rounded-full bg-[#212128] border border-[#334155] px-2.5 py-0.5 font-semibold text-[#a3a3a3] hover:text-[#f5f5f5] transition-colors"
+                          className="rounded-full bg-card border border-input px-2.5 py-0.5 font-semibold text-muted-foreground hover:text-foreground transition-colors"
                         >
                           50%
                         </button>
                         <button
                           onClick={() => setAmount(balanceHuman.toFixed(2))}
-                          className="rounded-full bg-[#212128] border border-[#334155] px-2.5 py-0.5 font-semibold text-[#a3a3a3] hover:text-[#f5f5f5] transition-colors"
+                          className="rounded-full bg-card border border-input px-2.5 py-0.5 font-semibold text-muted-foreground hover:text-foreground transition-colors"
                         >
                           Max
                         </button>
@@ -287,9 +287,9 @@ export function DepositWithdrawDialog({
                       placeholder="0.00"
                       value={amount}
                       onChange={(e) => onAmount(e.target.value)}
-                      className="flex-1 min-w-0 bg-transparent outline-none border-0 text-[26px] font-semibold text-[#f5f5f5] tabular"
+                      className="flex-1 min-w-0 bg-transparent outline-none border-0 text-[26px] font-semibold text-foreground tabular"
                     />
-                    <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-[#f5f5f5]">
+                    <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-foreground">
                       <AssetLogo symbol={asset?.code ?? ""} size={18} /> {asset?.code ?? "—"}
                     </span>
                   </div>
@@ -299,18 +299,18 @@ export function DepositWithdrawDialog({
                 <div className="mt-3 flex flex-col gap-1 px-1 text-[12.5px]">
                   {tab === "deposit" && (
                     <div className="flex items-center justify-between">
-                      <span className="text-[#a3a3a3]">Wallet balance</span>
-                      <span className="flex items-center gap-1.5 tabular text-[#f5f5f5]">
+                      <span className="text-muted-foreground">Wallet balance</span>
+                      <span className="flex items-center gap-1.5 tabular text-foreground">
                         <AssetLogo symbol={asset?.code ?? ""} size={12} />
                         {walletBalanceHuman === null ? "—" : `$${walletBalanceHuman.toFixed(2)}`}
                       </span>
                     </div>
                   )}
                   <div className="flex items-center justify-between">
-                    <span className="text-[#a3a3a3]">
+                    <span className="text-muted-foreground">
                       {tab === "deposit" ? "Vault balance" : "Available to withdraw"}
                     </span>
-                    <span className="flex items-center gap-1.5 tabular text-[#f5f5f5]">
+                    <span className="flex items-center gap-1.5 tabular text-foreground">
                       <AssetLogo symbol={asset?.code ?? ""} size={12} />
                       {balance === undefined ? "—" : `$${balanceHuman.toFixed(2)}`}
                     </span>
@@ -322,16 +322,16 @@ export function DepositWithdrawDialog({
                   <div className="mt-2 flex flex-col gap-1 px-1 text-[12.5px]">
                     {asset.haircutBps > 0 && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[#a3a3a3]">Margin haircut</span>
-                        <span className="tabular text-[#f5f5f5]">
+                        <span className="text-muted-foreground">Margin haircut</span>
+                        <span className="tabular text-foreground">
                           {(asset.haircutBps / 100).toFixed(2)}%
                         </span>
                       </div>
                     )}
                     {tab === "deposit" && capHeadroomHuman !== null && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[#a3a3a3]">Remaining capacity</span>
-                        <span className="tabular text-[#f5f5f5]">
+                        <span className="text-muted-foreground">Remaining capacity</span>
+                        <span className="tabular text-foreground">
                           ${capHeadroomHuman.toFixed(2)}
                         </span>
                       </div>
@@ -340,7 +340,7 @@ export function DepositWithdrawDialog({
                 )}
 
                 {asset?.note && (
-                  <p className="mt-2 px-1 text-[11.5px] text-[#737373]">{asset.note}</p>
+                  <p className="mt-2 px-1 text-[11.5px] text-subtle">{asset.note}</p>
                 )}
 
                 {missingTrustline && tab === "deposit" && asset && (
@@ -361,7 +361,7 @@ export function DepositWithdrawDialog({
                       ? !asset
                       : loading || !amount || amt <= 0 || overMax || overCap || !asset)
                   }
-                  className="mt-5 w-full h-12 rounded-[10px] text-[14px] font-bold text-[#19191A] bg-[#e2a9f1] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  className="mt-5 w-full h-12 rounded-[10px] text-[14px] font-bold glow-primary disabled:opacity-40 disabled:cursor-not-allowed transition"
                 >
                   {addingTrustline
                     ? "Adding trustline…"
@@ -382,8 +382,8 @@ export function DepositWithdrawDialog({
                     : `Withdraw ${asset.code}`}
                 </button>
 
-                <p className="mt-3 text-[11px] text-[#737373] text-center">
-                  Signed via Freighter and submitted to {NETWORK_LABEL}.
+                <p className="mt-3 text-[11px] text-subtle text-center">
+                  Signed by your wallet on {NETWORK_LABEL}.
                 </p>
               </div>
             </div>

@@ -78,7 +78,7 @@ export function MarketHeader({ market }: { market: MarketConfig }) {
   ];
 
   return (
-    <div className="flex h-[40px] items-center rounded-none border border-[#2A2A31] bg-[#19191A]">
+    <div className="flex h-[40px] items-center terminal-panel rounded-none border border-border">
       {/* Pair selector — switches market */}
       <div className="relative flex h-full shrink-0 items-center gap-2 px-3">
         <div className="flex items-center gap-[9px]">
@@ -91,34 +91,34 @@ export function MarketHeader({ market }: { market: MarketConfig }) {
               aria-expanded={pairOpen}
             >
               <MarketPairLabel baseSymbol={baseSymbol} quoteAsset={market.quoteAsset} />
-              <span className="text-[#a3a3a3]">
+              <span className="text-muted-foreground">
                 <CaretIcon />
               </span>
             </button>
           ) : (
             <MarketPairLabel baseSymbol={baseSymbol} quoteAsset={market.quoteAsset} />
           )}
-          <span className="rounded-[5px] border px-2 py-[2px] font-mono text-[11.5px] font-semibold border-[#334155] bg-[#212128] text-[#f5f5f5]">
+          <span className="rounded-[5px] border px-2 py-[2px] font-mono text-[11.5px] font-semibold border-input bg-card text-foreground">
             {leverageDisplay}X
           </span>
         </div>
         {canSwitchMarkets && pairOpen && (
           <>
             <div className="fixed inset-0 z-40" onClick={() => { setPairOpen(false); setPairQuery(""); }} />
-            <div className="absolute left-0 top-full mt-2 z-50 w-[290px] rounded-[10px] border border-[#334155] bg-[#19191A] shadow-[0_20px_40px_rgba(0,0,0,.6)] overflow-hidden">
-              <div className="border-b border-[#2A2A31] p-2">
+            <div className="absolute left-0 top-full mt-2 z-50 w-[290px] rounded-[10px] border border-input bg-background shadow-[0_20px_40px_rgba(0,0,0,.6)] overflow-hidden">
+              <div className="border-b border-border p-2">
                 <input
                   autoFocus
                   value={pairQuery}
                   onChange={(e) => setPairQuery(e.target.value)}
                   placeholder="Search markets…"
                   aria-label="Search markets"
-                  className="w-full rounded-[6px] border border-[#2A2A31] bg-[#212128] px-2 py-[6px] text-[12px] text-[#f5f5f5] outline-none placeholder:text-[#737373] focus:border-[#475569]"
+                  className="w-full rounded-[6px] border border-border bg-card px-2 py-[6px] text-[12px] text-foreground outline-none placeholder:text-subtle focus:border-ring/60"
                 />
               </div>
               <div className="max-h-[320px] overflow-y-auto">
                 {visibleMarkets.length === 0 ? (
-                  <div className="px-3 py-4 text-center text-[12px] text-[#737373]">No markets match “{pairQuery}”</div>
+                  <div className="px-3 py-4 text-center text-[12px] text-subtle">No markets match “{pairQuery}”</div>
                 ) : (
                   visibleMarkets.map((m) => {
                     const rowStats = allStats[m.marketId];
@@ -132,23 +132,23 @@ export function MarketHeader({ market }: { market: MarketConfig }) {
                       <button
                         key={m.marketId}
                         onClick={() => { setPairOpen(false); setPairQuery(""); if (m.marketId !== market.marketId) router.push(`/trade/${m.symbol}`); }}
-                        className={`flex w-full items-center justify-between gap-2 px-3 py-[10px] text-left hover:bg-[#2A2A31] transition-colors ${
-                          m.marketId === market.marketId ? "bg-[#2A2A31]" : ""
+                        className={`flex w-full items-center justify-between gap-2 px-3 py-[10px] text-left hover:bg-accent transition-colors ${
+                          m.marketId === market.marketId ? "bg-accent" : ""
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           {logoFor(m.baseAsset, 18)}
                           <span className="flex flex-col">
-                            <span className="text-[13px] font-semibold text-[#f5f5f5]">{m.symbol}</span>
-                            <span className="font-mono text-[10px] text-[#737373]">{Math.round(m.maxLeverageBps / 10000)}x</span>
+                            <span className="text-[13px] font-semibold text-foreground">{m.symbol}</span>
+                            <span className="font-mono text-[10px] text-subtle">{Math.round(m.maxLeverageBps / 10000)}x</span>
                           </span>
                         </span>
                         <span className="flex shrink-0 flex-col items-end">
-                          <span className="font-mono text-[12px] text-[#f5f5f5]">{rowPrice}</span>
+                          <span className="font-mono text-[12px] text-foreground">{rowPrice}</span>
                           <span
                             className={`font-mono text-[10px] ${
                               rowChange === undefined
-                                ? "text-[#737373]"
+                                ? "text-subtle"
                                 : rowChange >= 0
                                 ? "text-[#1fae5b]"
                                 : "text-[#ff4d5f]"
@@ -175,7 +175,7 @@ export function MarketHeader({ market }: { market: MarketConfig }) {
       >
       <div className="flex h-full shrink-0 items-center px-3">
         <span
-          className="font-mono text-[15px] font-semibold text-[#f5f5f5]"
+          className="font-mono text-[15px] font-semibold text-foreground"
         >
           {displayPrice}
         </span>
@@ -190,14 +190,14 @@ export function MarketHeader({ market }: { market: MarketConfig }) {
               i === statItems.length - 1 ? "min-w-[76px]" : "min-w-[68px]"
             }`}
           >
-            <span className="text-[9.5px] font-semibold text-[#737373] whitespace-nowrap">{s.label}</span>
+            <span className="text-[9.5px] font-semibold text-subtle whitespace-nowrap">{s.label}</span>
             <span
               className={`font-mono text-[12.5px] font-semibold ${
                 s.tone
                   ? s.tone === "up"
                     ? "text-[#1fae5b]"
                     : "text-[#ff4d5f]"
-                  : "text-[#f5f5f5]"
+                  : "text-foreground"
               }`}
             >
               {s.value}
@@ -214,9 +214,9 @@ function MarketPairLabel({ baseSymbol, quoteAsset }: { baseSymbol: string; quote
   return (
     <span className="flex items-center gap-[7px]">
       {logoFor(baseSymbol, 19)}
-      <span className="flex items-center gap-[3px] text-[15px] font-semibold text-[#f5f5f5]" style={{ letterSpacing: ".01em" }}>
+      <span className="flex items-center gap-[3px] text-[15px] font-semibold text-foreground" style={{ letterSpacing: ".01em" }}>
         {baseSymbol}
-        <span className="text-[#737373] font-normal">/</span>
+        <span className="text-subtle font-normal">/</span>
         <span>{quoteAsset}</span>
       </span>
     </span>

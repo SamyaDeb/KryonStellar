@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2390" height="481" viewBox="0 0 2390 481" fill="#fff">
+  <!-- The K from mark.svg, then R, Y, O and N drawn with its stem width, corner radius and height. -->
+  <path d="M.5 101C.5 70 41 59 56.5 86L110.5 183.5 282.5 12.5Q295 .5 311 .5H391.5C412.5 .5 429.5 17.5 429.5 38.5V177C429.5 193.6 416.1 207 399.5 207H169.5L421.5 352.5C433 359 439.5 370 439.5 383V440.5C439.5 462.6 421.6 480.5 399.5 480.5H326C313 480.5 302 475 294 464L133.5 245V440.5C133.5 462.6 115.6 480.5 93.5 480.5H40.5C18.4 480.5 .5 462.6 .5 440.5Z"/>
+  <g stroke="#fff" stroke-linejoin="round" transform="translate(0 .5)">
+    <g transform="translate(505)">
+      <rect width="133" height="480" rx="40" stroke="none"/>
+      <path fill="none" stroke-width="110" d="M70 55H262a90 90 0 0 1 0 180H70"/>
+      <path stroke-width="72" d="M190 250 262 240 376 444H302Z"/>
+    </g>
+    <path stroke-width="72" transform="translate(935)" d="M36 36H118L220 255 322 36H404L250.500 300V444H189.500V300Z"/>
+    <circle fill="none" stroke-width="125" cx="1655" cy="240" r="177.500"/>
+    <g transform="translate(1959)">
+      <rect width="133" height="480" rx="40" stroke="none"/>
+      <rect x="297" width="133" height="480" rx="40" stroke="none"/>
+      <path stroke-width="72" d="M36 36H112L394 444H318Z"/>
+    </g>
+  </g>
+</svg>

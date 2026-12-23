@@ -1,29 +1,55 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Kryon landing theme — purple (#b599e5) */
-  --ifm-color-primary: #b599e5;
-  --ifm-color-primary-dark: #a07fde;
-  --ifm-color-primary-darker: #9772da;
-  --ifm-color-primary-darkest: #7d51d0;
-  --ifm-color-primary-light: #cab3ec;
-  --ifm-color-primary-lighter: #d3c0ef;
-  --ifm-color-primary-lightest: #ece2f8;
+  --ifm-color-primary: #474bc0;
+  --ifm-color-primary-dark: #3b3fae;
+  --ifm-color-primary-darker: #34389b;
+  --ifm-color-primary-darkest: #2d3084;
+  --ifm-color-primary-light: #575bd2;
+  --ifm-color-primary-lighter: #686cdf;
+  --ifm-color-primary-lightest: #858aff;
   --ifm-code-font-size: 95%;
   --ifm-font-family-base: "Poppins", system-ui, sans-serif;
+  --ifm-menu-color-background-active: #747aff14;
+  --ifm-navbar-shadow: 0 1px 0 #8b91ca35, 0 4px 20px #505be210;
+  --docs-glow: #6976ef10;
 }
 
-[data-theme="dark"] {
-  --ifm-color-primary: #b599e5;
-  --ifm-color-primary-dark: #a07fde;
-  --ifm-color-primary-darker: #9772da;
-  --ifm-color-primary-darkest: #7d51d0;
-  --ifm-color-primary-light: #cab3ec;
-  --ifm-color-primary-lighter: #d3c0ef;
-  --ifm-color-primary-lightest: #ece2f8;
-  --ifm-background-color: #160a20;
-  --ifm-background-surface-color: #1d0d2b;
-  --docusaurus-highlighted-code-line-bg: rgba(181, 153, 229, 0.12);
+html[data-theme="dark"] {
+  --ifm-color-primary: #a5afff;
+  --ifm-color-primary-dark: #8d98ff;
+  --ifm-color-primary-darker: #7c86fb;
+  --ifm-color-primary-darkest: #6e76ed;
+  --ifm-color-primary-light: #bcc2ff;
+  --ifm-color-primary-lighter: #cdd2ff;
+  --ifm-color-primary-lightest: #e3e6ff;
+  --ifm-background-color: #0b0d19;
+  --ifm-background-surface-color: #101226;
+  --ifm-font-color-base: #e3e6f7;
+  --ifm-menu-color: #b1b5ce;
+  --ifm-menu-color-background-active: #666afa26;
+  --ifm-toc-border-color: #282c46;
+  --ifm-table-border-color: #303555;
+  --ifm-table-stripe-background: #8f93ff08;
+  --ifm-code-background: #1c203b;
+  --docusaurus-highlighted-code-line-bg: #8087ff20;
+  --docs-glow: #696def24;
+}
+
+.navbar {
+  background-image: radial-gradient(ellipse 440px 105px at 10% 0, var(--docs-glow), transparent);
+}
+.main-wrapper {
+  background: radial-gradient(ellipse 70% 340px at 28% 0, var(--docs-glow), transparent);
+}
+.menu__link--active:not(.menu__link--sublist) {
+  box-shadow: inset 2px 0 var(--ifm-color-primary), 0 0 15px var(--docs-glow);
+}
+.footer--dark {
+  --ifm-footer-background-color: #101226;
+}
+.footer [class*="footerLogoLink"] {
+  opacity: 1;
 }
 
 .markdown table {
@@ -31,26 +57,19 @@
   width: 100%;
 }
 
-/* ── Navbar brand — match landing page nav (logo mark + KRYON wordmark) ── */
-.navbar__logo {
-  height: 44px;
-  width: 44px;
+.navbar__logo,
+.navbar__logo img {
+  width: 104px;
+  height: 21px;
 }
 .navbar__logo img {
-  height: 44px;
-  width: 44px;
-  object-fit: contain;
+  filter: drop-shadow(0 0 7px #a5afff75);
 }
-.navbar__brand {
-  gap: 0.125rem;
+[data-theme="light"] .navbar__logo img {
+  filter: brightness(0.18) drop-shadow(0 0 7px #a5afff66);
 }
-.navbar__title {
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: normal;
-  text-transform: uppercase;
-}
-[data-theme="dark"] .navbar__title {
-  color: #f5f5f5;
+/* The white-background diagrams use dark ink. Preserve their contrast in dark mode. */
+[data-theme="dark"] .markdown img[src$=".svg"] {
+  filter: invert(94%) hue-rotate(180deg);
+  border-radius: 10px;
 }

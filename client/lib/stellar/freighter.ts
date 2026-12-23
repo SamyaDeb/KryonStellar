@@ -14,7 +14,7 @@ import { NETWORK_PASSPHRASE } from "./client";
 export async function freighterIsInstalled(): Promise<boolean> {
   try {
     const res = await isConnected();
-    return !res.error;
+    return res.isConnected && !res.error;
   } catch {
     return false;
   }
@@ -38,8 +38,8 @@ export async function freighterGetAddress(): Promise<string | null> {
   }
 }
 
-export async function freighterSignTx(xdr: string): Promise<string> {
-  const res = await signTransaction(xdr, { networkPassphrase: NETWORK_PASSPHRASE });
+export async function freighterSignTx(xdr: string, address: string): Promise<string> {
+  const res = await signTransaction(xdr, { networkPassphrase: NETWORK_PASSPHRASE, address });
   if (res.error) throw new Error(res.error.message);
   return res.signedTxXdr;
 }
@@ -54,8 +54,8 @@ async function freighterGetNetwork(): Promise<{ passphrase: string } | null> {
   }
 }
 
-export async function freighterSignAuthEntry(entryXdr: string): Promise<string> {
-  const res = await signAuthEntry(entryXdr, { networkPassphrase: NETWORK_PASSPHRASE });
+export async function freighterSignAuthEntry(entryXdr: string, address: string): Promise<string> {
+  const res = await signAuthEntry(entryXdr, { networkPassphrase: NETWORK_PASSPHRASE, address });
   if (res.error) throw new Error(res.error.message);
   if (!res.signedAuthEntry) throw new Error("Freighter returned empty auth entry");
   return res.signedAuthEntry;

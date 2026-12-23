@@ -99,10 +99,10 @@ export default function PortfolioPage() {
     : pnlCurve;
   const chartTitle = equityCurve.length > 1 ? "Account Value" : "PNL";
 
-  const actionPill = "px-4 py-[9px] rounded-[8px] text-[13px] border border-[#2A2A31] bg-[#212128] text-[#a3a3a3] hover:text-[#f5f5f5] hover:border-[#475569] transition-colors whitespace-nowrap";
+  const actionPill = "px-4 py-[9px] rounded-[8px] text-[13px] border border-border bg-card text-muted-foreground hover:text-foreground hover:border-ring/60 transition-colors whitespace-nowrap";
 
   return (
-    <div className="min-h-screen bg-[#19191A] text-[#f5f5f5]" style={{ fontFamily: "var(--font-poppins), 'Poppins', system-ui, sans-serif" }}>
+    <div className="app-page min-h-screen text-foreground" style={{ fontFamily: "var(--font-poppins), 'Poppins', system-ui, sans-serif" }}>
       <TopNav />
       <main className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 sm:py-6">
         {/* Header */}
@@ -113,7 +113,7 @@ export default function PortfolioPage() {
             <DepositWithdrawDialog
               triggerLabel="Deposit"
               defaultTab="deposit"
-              triggerClassName="px-4 py-[9px] rounded-[8px] text-[13px] font-semibold border border-[#2A2A31] bg-[#212128] text-[#f5f5f5] hover:border-[#475569] transition whitespace-nowrap"
+              triggerClassName="glow-primary px-4 py-[9px] rounded-[8px] text-[13px] font-semibold border border-transparent whitespace-nowrap"
             />
           </div>
         </div>
@@ -128,18 +128,18 @@ export default function PortfolioPage() {
             <Card>
               <div className="flex items-center justify-between">
                 <Label>Fees (Taker / Maker)</Label>
-                <span className="text-[12.5px] text-[#a3a3a3]">Perps</span>
+                <span className="text-[12.5px] text-muted-foreground">Perps</span>
               </div>
               <div className="mt-2 text-[28px] font-semibold tabular">0.0350% / 0.0050%</div>
-              <div className="mt-3 text-[13px] text-[#a3a3a3]">Volume: {usd(volume)}</div>
+              <div className="mt-3 text-[13px] text-muted-foreground">Volume: {usd(volume)}</div>
             </Card>
           </div>
 
           <div className="xl:col-span-4">
             <Card className="h-full">
-              <div className="mb-1 flex items-center justify-between border-b border-[#2A2A31] pb-3">
-                <span className="text-[13px] font-medium text-[#f5f5f5]">Perps Portfolio</span>
-                <span className="text-[12.5px] text-[#a3a3a3]">Live</span>
+              <div className="mb-1 flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[13px] font-medium text-foreground">Perps Portfolio</span>
+                <span className="text-[12.5px] text-muted-foreground">Live</span>
               </div>
               {performanceStats.map(([label, value, cls]) => (
                 <Row key={label} label={label} value={value} valueClass={cls} />
@@ -154,17 +154,17 @@ export default function PortfolioPage() {
                   {["Account Value", "PNL", "Perps PNL"].map((t) => (
                     <span
                       key={t}
-                      className={`px-3 py-1.5 text-[13px] ${t === chartTitle ? "text-[#f5f5f5]" : "text-[#a3a3a3]"}`}
+                      className={`px-3 py-1.5 text-[13px] ${t === chartTitle ? "text-ring" : "text-muted-foreground"}`}
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="text-[12.5px] text-[#a3a3a3]">30D</span>
+                <span className="text-[12.5px] text-muted-foreground">30D</span>
               </div>
               <MiniLineChart
                 data={chartSeries}
-                color={chartTitle === "PNL" && chartSeries.at(-1)?.value && chartSeries.at(-1)!.value < 0 ? "#ff4d5f" : "#f5f5f5"}
+                color={chartTitle === "PNL" && chartSeries.at(-1)?.value && chartSeries.at(-1)!.value < 0 ? "#ff4d5f" : "var(--ring)"}
                 valuePrefix="$"
                 emptyText="No portfolio history yet"
                 compact
@@ -174,8 +174,8 @@ export default function PortfolioPage() {
         </section>
 
         {/* Bottom: tabs + table */}
-        <div className="mt-3 rounded-xl border border-[#2A2A31] bg-[#212128] overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#2A2A31]">
+        <div className="mt-3 app-card rounded-xl border overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border">
             <div className="flex overflow-x-auto" style={{ scrollbarWidth: "none" }}>
               {TABS.map((t) => (
                 <button
@@ -183,8 +183,8 @@ export default function PortfolioPage() {
                   onClick={() => setTab(t)}
                   className={`whitespace-nowrap px-4 py-[14px] text-[13px] font-medium relative transition-colors ${
                     tab === t
-                      ? "text-[#f5f5f5] after:content-[''] after:absolute after:left-[14px] after:right-[14px] after:bottom-[-1px] after:h-[2px] after:bg-[#f5f5f5] after:rounded-[2px]"
-                      : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+                      ? "active-tab"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t}
@@ -207,17 +207,17 @@ export default function PortfolioPage() {
 }
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-[#2A2A31] bg-[#212128] p-5 ${className}`}>{children}</div>;
+  return <div className={`app-card rounded-xl border p-5 ${className}`}>{children}</div>;
 }
 function Label({ children }: { children: React.ReactNode }) {
-  return <span className="text-[13px] text-[#a3a3a3]">{children}</span>;
+  return <span className="text-[13px] text-muted-foreground">{children}</span>;
 }
 
 function Row({ label, value, valueClass }: { label: string; value: string; valueClass?: string }) {
   return (
     <div className="flex items-center justify-between py-[7px] text-[13px]">
-      <span className="text-[#a3a3a3]">{label}</span>
-      <span className={`tabular font-medium ${valueClass ?? "text-[#f5f5f5]"}`}>{value}</span>
+      <span className="text-muted-foreground">{label}</span>
+      <span className={`tabular font-medium ${valueClass ?? "text-foreground"}`}>{value}</span>
     </div>
   );
 }
@@ -262,14 +262,14 @@ function MiniLineChart({
     <div className="pt-4">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <div className="font-mono text-[22px] font-semibold text-[#f5f5f5]">
+          <div className="font-mono text-[22px] font-semibold text-foreground">
             {valuePrefix}{latest.value.toLocaleString("en-US", { maximumFractionDigits: 2 })}
           </div>
           <div className={`mt-1 font-mono text-[12px] ${delta >= 0 ? "text-[#1fae5b]" : "text-[#ff4d5f]"}`}>
             {delta >= 0 ? "+" : ""}{valuePrefix}{delta.toLocaleString("en-US", { maximumFractionDigits: 2 })}
           </div>
         </div>
-        <div className="text-right text-[11px] text-[#737373]">
+        <div className="text-right text-[11px] text-subtle">
           <div>{first.label}</div>
           <div>{latest.label}</div>
         </div>
@@ -282,7 +282,7 @@ function MiniLineChart({
         <polygon points={area} fill={color} opacity="0.08" />
         <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         {points.slice(-1).map((p) => (
-          <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="4" fill={color} stroke="#212128" strokeWidth="2" />
+          <circle key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r="4" fill={color} stroke="var(--card)" strokeWidth="2" />
         ))}
       </svg>
     </div>
@@ -291,7 +291,7 @@ function MiniLineChart({
 
 function ChartEmpty({ text }: { text: string }) {
   return (
-    <div className="flex h-[240px] items-center justify-center rounded-[8px] border border-dashed border-[#2A2A31] text-[12px] text-[#737373]">
+    <div className="flex h-[240px] items-center justify-center rounded-[8px] border border-dashed border-border text-[12px] text-subtle">
       {text}
     </div>
   );
@@ -311,16 +311,16 @@ function CollateralBreakdown({ address }: { address: string | null }) {
     <div className="mt-3 flex flex-col gap-1.5">
       {held.map((p) => (
         <div key={p.code} className="flex items-center justify-between text-[13px]">
-          <span className="inline-flex items-center gap-1.5 text-[#a3a3a3]">
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
             <AssetLogo symbol={p.code} size={13} />
             {p.code}
             {p.haircutBps > 0 && (
-              <span className="text-[11px] text-[#737373]">
+              <span className="text-[11px] text-subtle">
                 −{(p.haircutBps / 100).toFixed(1)}%
               </span>
             )}
           </span>
-          <span className={`tabular ${p.raw < 0n ? "text-[#f87171]" : "text-[#f5f5f5]"}`}>
+          <span className={`tabular ${p.raw < 0n ? "text-[#f87171]" : "text-foreground"}`}>
             {usd(p.marginValue)}
           </span>
         </div>
@@ -338,7 +338,7 @@ function BalancesTab({ connected, address }: { connected: boolean; address: stri
   return (
     <table className="w-full text-[12px] tabular">
       <thead>
-        <tr className="text-[10px] text-[#737373] font-semibold uppercase tracking-wider">
+        <tr className="text-[10px] text-subtle font-semibold uppercase tracking-wider">
           <th className="pl-4 pr-2 py-[9px] text-left">Coin</th>
           <th className="px-3 py-[9px] text-right">Wallet</th>
           <th className="px-3 py-[9px] text-right">Vault Balance</th>
@@ -349,30 +349,30 @@ function BalancesTab({ connected, address }: { connected: boolean; address: stri
       </thead>
       <tbody>
         {positions.map((p) => (
-          <tr key={p.code} className="border-t border-[#2A2A31]">
+          <tr key={p.code} className="border-t border-border">
             <td className="pl-4 pr-2 py-[12px] text-left">
               <span className="inline-flex items-center gap-2">
                 <AssetLogo symbol={p.code} size={16} />
-                <span className="font-semibold text-[#f5f5f5]">{p.code}</span>
+                <span className="font-semibold text-foreground">{p.code}</span>
                 {p.settlement && (
-                  <span className="rounded-full border border-[#334155] px-1.5 py-[1px] text-[9.5px] font-semibold uppercase tracking-wide text-[#a3a3a3]">
+                  <span className="rounded-full border border-input px-1.5 py-[1px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground">
                     Settlement
                   </span>
                 )}
               </span>
             </td>
-            <td className="px-3 py-[12px] text-right text-[#a3a3a3]">{p.walletBalance.toFixed(2)}</td>
+            <td className="px-3 py-[12px] text-right text-muted-foreground">{p.walletBalance.toFixed(2)}</td>
             {/* A negative vault balance is a settlement debit the vault has
                 already paid out. Flagging it explains an equity number that
                 would otherwise look wrong. */}
-            <td className={`px-3 py-[12px] text-right ${p.raw < 0n ? "text-[#f87171]" : "text-[#f5f5f5]"}`}>
+            <td className={`px-3 py-[12px] text-right ${p.raw < 0n ? "text-[#f87171]" : "text-foreground"}`}>
               {p.balance.toFixed(2)}
             </td>
-            <td className="px-3 py-[12px] text-right text-[#a3a3a3]">${p.price.toFixed(4)}</td>
-            <td className="px-3 py-[12px] text-right text-[#a3a3a3]">
+            <td className="px-3 py-[12px] text-right text-muted-foreground">${p.price.toFixed(4)}</td>
+            <td className="px-3 py-[12px] text-right text-muted-foreground">
               {p.haircutBps === 0 ? "—" : `${(p.haircutBps / 100).toFixed(2)}%`}
             </td>
-            <td className="pr-4 pl-2 py-[12px] text-right text-[#f5f5f5]">{usd(p.marginValue)}</td>
+            <td className="pr-4 pl-2 py-[12px] text-right text-foreground">{usd(p.marginValue)}</td>
           </tr>
         ))}
       </tbody>
@@ -382,7 +382,7 @@ function BalancesTab({ connected, address }: { connected: boolean; address: stri
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 py-12 text-[12px] text-[#737373]">
+    <div className="flex flex-col items-center justify-center gap-2 py-12 text-[12px] text-subtle">
       <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M7 7l10 10M17 7L7 17" />
       </svg>

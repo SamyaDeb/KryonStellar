@@ -27,16 +27,17 @@ ingress:
   # database, so each network needs its own address. These map to
   # NEXT_PUBLIC_WS_URL_MAINNET / _TESTNET in the client env.
   #
-  # NOTE THE HOST. The ws-server runs on the KEEPER box, not the web box —
-  # localhost here is nothing at all and every feed would 502. Reaching it
-  # needs a security-list rule for 8080/8081 from 10.0.0.0/24 (subnet only,
-  # never 0.0.0.0/0 — the tunnel is the public path).
+  # The legacy mainnet WebSocket remains on the old keeper box. The testnet
+  # WebSocket runs alongside this tunnel on the web host and listens on 8081.
   - hostname: ws.kryonprotocol.live
     service: ws://10.0.0.222:8080
   - hostname: ws-testnet.kryonprotocol.live
-    service: ws://10.0.0.222:8081
+    service: ws://127.0.0.1:8081
 
   # ── The app ────────────────────────────────────────────────────────────────
+  - hostname: kryonprotocol.live
+    path: ^/onboarding(/.*)?$
+    service: http://127.0.0.1:9000
   - hostname: kryonprotocol.live
     service: http://localhost:3000
   - hostname: www.kryonprotocol.live

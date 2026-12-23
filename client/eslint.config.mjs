@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Operational scripts are not app code
     "scripts/**",
     // Generated artifacts: Docusaurus bundle + OpenNext/wrangler output
+    "public/landing/**",
+    "lib/stellar/passkey-runtime.js",
     "public/docs/**",
     ".open-next/**",
     ".wrangler/**",

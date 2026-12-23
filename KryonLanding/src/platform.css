@@ -1,0 +1,514 @@
+.film {
+  height: 295svh;
+}
+.film canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dashboard {
+  text-align: center;
+  padding-top: 70rem;
+  isolation: isolate;
+}
+/* Mirrored beams of light angle in from both sides and fade out behind the card. */
+.dashboard:before,
+.dashboard:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  width: 50%;
+  height: 620rem;
+  pointer-events: none;
+  background: linear-gradient(
+    207deg,
+    transparent 40%,
+    #12145c80 50%,
+    #1a1c7a99 57%,
+    #0d0e4559 65%,
+    #14166180 69%,
+    #2c31c4b3 74%,
+    #14166159 79%,
+    transparent 87%
+  );
+  mask-image: linear-gradient(to right, black, #000b 45%, transparent 96%),
+    linear-gradient(black 60%, transparent);
+  mask-composite: intersect;
+}
+.dashboard:before {
+  left: 0;
+}
+.dashboard:after {
+  right: 0;
+  transform: scaleX(-1);
+}
+.dashboard h2 .brand {
+  /* Match the capitals of the heading, and sit on its baseline. */
+  height: 0.71em;
+  margin-left: 0.08em;
+  vertical-align: baseline;
+  opacity: 0.87;
+}
+.dashboard h2,
+.dashboard > p {
+  position: relative;
+  z-index: 1;
+}
+.dashboard h2 {
+  /* The gradient is clipped to this box, so it has to include the descenders. */
+  padding-bottom: 0.16em;
+}
+.dashboard > p {
+  margin-top: 19rem;
+  font-size: 17rem;
+  line-height: 24rem;
+  color: #c3c4dc;
+}
+.dashboard > .stars {
+  /* Keep the sparks beside the copy, not behind it. */
+  inset: 60rem 12% auto;
+  height: 170rem;
+  mask-image: linear-gradient(90deg, black 16%, transparent 27% 73%, black 84%);
+}
+.dash-space {
+  width: 1160rem;
+  height: 732rem;
+  position: relative;
+  margin: 56rem auto 0;
+  max-width: 100%;
+}
+.dash {
+  position: relative;
+  width: 1160rem;
+  height: 732rem;
+  padding: 16rem 22rem 0 17rem;
+  text-align: left;
+  display: flex;
+  color: #e0dff8;
+  font-size: 13.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 2rem solid #ffffff1e;
+  border-radius: 27rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 47% 0%, #1a193a 0%, #040415 58%, #02020e 85%);
+  box-shadow:
+    inset 0 8rem 0 #01010c,
+    inset 0 14rem 0 #ffffff0e;
+  transform: perspective(1400rem) rotateX(7deg) translateY(100rem);
+  transition: transform 1.5s var(--ease);
+}
+.visible .dash {
+  transform: none;
+}
+.dash:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  background: linear-gradient(90deg, #090915, #353660, #090915);
+}
+.dash svg:not(.chart svg) {
+  width: 17rem;
+  height: 17rem;
+}
+.dash .btn {
+  height: 40rem;
+  border-radius: 8rem;
+  font-size: 13.5rem;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 30rem 20rem 35rem;
+  width: 232rem;
+  border-right: 1px solid #ffffff16;
+  background: #02020c44;
+}
+.sidebar .brand {
+  height: 20rem;
+  align-self: flex-start;
+  margin-bottom: 21rem;
+}
+.sidebar .btn {
+  margin-bottom: 26rem;
+}
+.sidebar > span {
+  margin: 0 13rem 8rem;
+  color: #868698;
+}
+.sidebar > div {
+  height: 41rem;
+  display: flex;
+  align-items: center;
+  gap: 10rem;
+  color: #89889f;
+  padding: 0 13rem;
+}
+.sidebar > div:first-of-type {
+  color: white;
+  border-radius: 7rem;
+  border: 1px solid #ffffff15;
+  background: radial-gradient(ellipse at bottom, #262563, transparent);
+}
+.sidebar > div:nth-last-child(2) {
+  margin-top: auto;
+}
+.panel {
+  width: 864rem;
+  padding: 17rem 17rem 0;
+  margin-left: 21rem;
+  background: linear-gradient(#101024, #02020faa 75%);
+  border-radius: 12rem;
+}
+.dash-bar,
+.dash-bar > div,
+.analysis,
+.chart-title,
+.legend,
+.goals div {
+  display: flex;
+  align-items: center;
+}
+.dash-bar {
+  height: 61rem;
+  gap: 11rem;
+  background: linear-gradient(115deg, #18173088, #13122e77);
+  margin: -17rem -17rem 0;
+  padding: 0 17rem;
+  color: #a6a6bd;
+}
+.dash-bar > span,
+.dash-bar > div,
+.dash-bar > svg:last-of-type {
+  padding: 8rem;
+  border: 1px solid var(--line);
+  border-radius: 7rem;
+  color: white;
+}
+.dash-bar > span {
+  margin-left: auto;
+}
+.dash-bar > svg:last-of-type {
+  box-sizing: content-box;
+}
+.dash-bar > div {
+  gap: 13rem;
+  height: 41rem;
+  background: #ffffff09;
+  margin-left: 12rem;
+}
+.dash-bar img {
+  width: 32rem;
+  border-radius: 6rem;
+}
+.dash-bar small {
+  display: block;
+  color: var(--sub);
+}
+.analysis {
+  height: 98rem;
+  gap: 14rem;
+}
+.analysis > span {
+  width: 51rem;
+  height: 51rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #2f2e78, #14153b);
+  border: 1px solid #504b9a;
+}
+.analysis > div:first-of-type > small {
+  display: block;
+  width: max-content;
+  margin-bottom: 6rem;
+}
+.analysis > div:first-of-type > div {
+  display: flex;
+  align-items: center;
+  gap: 7rem;
+  font-size: 22rem;
+}
+.analysis div span,
+.analysis em {
+  font-size: 14rem;
+  font-style: normal;
+}
+.analysis em {
+  color: #75d4fa;
+}
+.analysis .btn {
+  margin-left: auto;
+}
+.analysis small,
+.goals small,
+.totals small,
+.chart-title span {
+  border-radius: 20rem;
+  border: 1px solid var(--line);
+  padding: 3rem 13rem;
+  font-size: 11rem;
+  background: #ffffff0b;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 182rem 1fr;
+  grid-template-rows: 223rem 181rem;
+  gap: 6rem;
+}
+.metrics > div,
+.goals > div {
+  border: 1px solid #ffffff1a;
+  border-radius: 14rem;
+  padding: 14rem;
+  background: linear-gradient(#15142966, #070712);
+}
+.metrics .totals {
+  font-size: 15rem;
+  background: radial-gradient(ellipse 70% 46% at 42% 8%, #232254, transparent);
+  box-shadow: inset -1rem 1rem 1rem #70c2ff;
+}
+.totals hr {
+  border: 0;
+  border-top: 1px solid #ffffff15;
+  margin: 15rem 0;
+}
+.totals > div {
+  font-size: 18rem;
+  margin-bottom: 14rem;
+}
+.totals small {
+  padding: 3rem 7rem;
+  vertical-align: middle;
+}
+.totals span {
+  font-size: 11rem;
+  color: #777890;
+  display: block;
+  margin-top: 4rem;
+}
+.metrics .clock {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 105%, #1c2161, transparent 68%), linear-gradient(#12111f, #070717);
+}
+.clock > div {
+  margin: auto;
+  padding-top: 17rem;
+  position: relative;
+  width: 130rem;
+  height: 130rem;
+  border: 1rem solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(#131321, #0b0b1e70);
+}
+.clock > div:after {
+  content: '';
+  position: absolute;
+  inset: -5rem;
+  border-bottom: 4rem solid #4947d1;
+  border-radius: 50%;
+  rotate: -30deg;
+  animation: clock 15s linear infinite;
+}
+@keyframes clock {
+  to {
+    rotate: 330deg;
+  }
+}
+.clock > div > div {
+  font-size: 18rem;
+  margin: 18rem 0 0;
+}
+.clock small:last-child {
+  font-size: 9rem;
+  color: #75768b;
+}
+.metrics .chart {
+  grid-column: 2;
+  grid-row: 1/3;
+  padding: 12rem 19rem;
+  background:
+    radial-gradient(ellipse 72% 80% at 12% 4%, #34339a, transparent 78%),
+    linear-gradient(174deg, #232460, #060614 36%, #03030e 80%);
+}
+.chart-title {
+  justify-content: space-between;
+  font-size: 15rem;
+}
+.chart-title span {
+  display: flex;
+  align-items: center;
+  gap: 10rem;
+  padding: 10rem 14rem;
+  border-radius: 13rem;
+  font-size: 13rem;
+}
+.chart > svg {
+  width: 100%;
+  margin-top: 12rem;
+  overflow: visible;
+}
+.chart-title svg {
+  width: 17rem;
+  height: 17rem;
+  margin: 0;
+}
+.chart text {
+  font-size: 11px;
+  fill: #908fa9;
+}
+.growth {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 4px 5px currentColor);
+}
+.visible .growth {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 4s 0.22s linear;
+}
+.legend {
+  justify-content: space-between;
+  margin: 11rem 14rem 0 38rem;
+  font-size: 11rem;
+  color: #b2b0c6;
+}
+.legend i {
+  display: inline-block;
+  width: 9rem;
+  height: 9rem;
+  margin-right: 7rem;
+  border-radius: 50%;
+}
+.goals {
+  display: grid;
+  grid-template-columns: 1fr 1fr 245rem;
+  gap: 10rem;
+  margin-top: 25rem;
+  font-size: 16rem;
+}
+.goals > span:first-child {
+  grid-column: span 2;
+}
+.goals div {
+  font-size: 12rem;
+  justify-content: space-between;
+  height: 62rem;
+}
+.platforms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 102rem;
+  margin-bottom: 77rem;
+  height: 580rem;
+}
+.platforms > div:first-child {
+  width: 400rem;
+  margin-top: -66rem;
+}
+.platforms h2 {
+  margin-top: 54rem;
+}
+.platforms p {
+  margin-top: 40rem;
+  font-size: 15.25rem;
+}
+.logos {
+  position: relative;
+  width: 660rem;
+  height: 580rem;
+  margin-right: -51rem;
+  display: grid;
+  align-content: center;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 116rem;
+}
+.logos:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #ffffff20 1px, transparent 1px) 0 0/110rem 100%,
+    linear-gradient(#ffffff20 1px, transparent 1px) 0 0/100% 116rem;
+  mask-image: radial-gradient(ellipse, #000 37%, transparent 79%);
+}
+.logos > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  filter: drop-shadow(0 0 3px #bdbfff) drop-shadow(0 0 10px #565afb);
+}
+.logos > svg path {
+  animation: route 4s linear infinite;
+  animation-play-state: paused;
+}
+.visible .logos > svg path {
+  animation-play-state: running;
+}
+@keyframes route {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: -910;
+  }
+}
+.logos a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-column: span 2;
+  margin: 1rem;
+  background: var(--bg);
+
+  opacity: 0;
+  transform: translateY(26rem);
+  transition:
+    opacity 0.6s,
+    transform 0.8s var(--ease);
+}
+.visible .logos a {
+  opacity: 1;
+  transform: none;
+}
+.logos a:nth-of-type(2),
+.logos a:nth-of-type(6) {
+  grid-column: 4/6;
+}
+.logos a:nth-of-type(3) {
+  grid-column: 2/4;
+}
+.logos a:nth-of-type(4) {
+  grid-column: 5/7;
+}
+.logos a:nth-of-type(5) {
+  grid-column: 1/3;
+}
+.logos a svg {
+  max-width: 86%;
+  position: relative;
+}
+.logos a:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#42aeed66 0.9rem, transparent 0.95rem) center/7rem 7rem,
+    #12384f;
+  mask-image: radial-gradient(ellipse at 50% 80%, transparent, #000);
+  opacity: 0;
+  transition: 0.35s;
+}
+.logos a:is(:hover, :focus):before {
+  opacity: 0.6;
+}
+
+[data-tour='platform'] .logos a:nth-of-type(3):before,
+[data-tour='platform-next'] .logos a:nth-of-type(5):before {
+  opacity: 0.6;
+}

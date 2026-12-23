@@ -54,7 +54,7 @@ export function OpenOrdersTable({
       {/* Desktop: dense table */}
       <table className="hidden w-full text-[12px] tabular lg:table">
         <thead>
-          <tr className="text-[10px] text-[#737373] font-semibold uppercase tracking-wider">
+          <tr className="text-[10px] text-subtle font-semibold uppercase tracking-wider">
             {cols.map((h, i) => (
               <th
                 key={h || `act-${i}`}
@@ -111,20 +111,20 @@ function OrderCard({ order, onCancel }: { order: OrderType; onCancel: () => void
   const [cancelling, setCancelling] = useState(false);
   const v = orderView(order);
   return (
-    <div className="rounded-[10px] border border-[#2A2A31] bg-[#212128] p-3">
+    <div className="rounded-[10px] border border-border bg-card p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           {logoFor(v.baseSymbol, 16)}
-          <span className="font-semibold text-[#f5f5f5]">
+          <span className="font-semibold text-foreground">
             {v.baseSymbol}
-            <span className="text-[#737373] font-normal">/{v.quoteAsset}</span>
+            <span className="text-subtle font-normal">/{v.quoteAsset}</span>
           </span>
           <span className={`rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${v.sideBadge}`}>
             {order.isLong ? "LONG" : "SHORT"}
           </span>
         </div>
         <button
-          className="shrink-0 rounded-[6px] border border-[#334155] px-3 py-1.5 text-[12px] font-semibold text-[#a3a3a3] transition-colors hover:border-[#e34c4c]/40 hover:bg-[#e34c4c]/10 hover:text-[#e34c4c] disabled:opacity-50"
+          className="shrink-0 rounded-[6px] border border-input px-3 py-1.5 text-[12px] font-semibold text-muted-foreground transition-colors hover:border-[#e34c4c]/40 hover:bg-[#e34c4c]/10 hover:text-[#e34c4c] disabled:opacity-50"
           disabled={cancelling}
           onClick={async () => {
             setCancelling(true);
@@ -142,11 +142,11 @@ function OrderCard({ order, onCancel }: { order: OrderType; onCancel: () => void
             Pending
           </span>
         </CardField>
-        <CardField label="Size"><span className="text-[#f5f5f5]">{v.sizeDisplay}</span></CardField>
-        <CardField label="Price" align="right"><span className="text-[#f5f5f5]">{v.priceDisplay}</span></CardField>
+        <CardField label="Size"><span className="text-foreground">{v.sizeDisplay}</span></CardField>
+        <CardField label="Price" align="right"><span className="text-foreground">{v.priceDisplay}</span></CardField>
         {order.reduceOnly && (
           <CardField label="Reduce">
-            <span className="rounded border border-[#334155] px-1.5 py-0.5 text-[10px] text-[#a3a3a3]">Reduce Only</span>
+            <span className="rounded border border-input px-1.5 py-0.5 text-[10px] text-muted-foreground">Reduce Only</span>
           </CardField>
         )}
       </div>
@@ -165,8 +165,8 @@ function CardField({
 }) {
   return (
     <div className={`flex flex-col gap-0.5 ${align === "right" ? "items-end text-right" : "items-start"}`}>
-      <span className="text-[10px] uppercase tracking-wider text-[#737373]">{label}</span>
-      <span className="font-medium text-[#a3a3a3]">{children}</span>
+      <span className="text-[10px] uppercase tracking-wider text-subtle">{label}</span>
+      <span className="font-medium text-muted-foreground">{children}</span>
     </div>
   );
 }
@@ -186,29 +186,29 @@ function OrderRow({
   const sideBadge = v.sideBadge;
 
   return (
-    <tr className="border-t border-[#2A2A31] hover:bg-white/[0.02] transition-colors">
+    <tr className="border-t border-border hover:bg-white/[0.02] transition-colors">
       <td className="pl-4 pr-2 py-[10px] text-left">
         <div className="flex items-center gap-2">
           {logoFor(baseSymbol, 16)}
-          <span className="font-semibold text-[#f5f5f5]">
+          <span className="font-semibold text-foreground">
             {baseSymbol}
-            <span className="text-[#737373] font-normal">/{v.quoteAsset}</span>
+            <span className="text-subtle font-normal">/{v.quoteAsset}</span>
           </span>
         </div>
       </td>
-      <td className="px-3 py-[10px] text-right text-[#a3a3a3]">{isMarket ? "Market" : "Limit"}</td>
+      <td className="px-3 py-[10px] text-right text-muted-foreground">{isMarket ? "Market" : "Limit"}</td>
       <td className="px-3 py-[10px] text-right">
         <span className={`rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${sideBadge}`}>
           {order.isLong ? "LONG" : "SHORT"}
         </span>
       </td>
-      <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">{sizeDisplay}</td>
-      <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">{priceDisplay}</td>
+      <td className="px-3 py-[10px] text-right text-foreground font-medium">{sizeDisplay}</td>
+      <td className="px-3 py-[10px] text-right text-foreground font-medium">{priceDisplay}</td>
       <td className="px-3 py-[10px] text-right">
         {order.reduceOnly ? (
-          <span className="text-[10px] border border-[#334155] text-[#a3a3a3] px-1.5 py-0.5 rounded">Reduce</span>
+          <span className="text-[10px] border border-input text-muted-foreground px-1.5 py-0.5 rounded">Reduce</span>
         ) : (
-          <span className="text-[#737373]">—</span>
+          <span className="text-subtle">—</span>
         )}
       </td>
       <td className="px-3 py-[10px] text-right">
@@ -218,7 +218,7 @@ function OrderRow({
       </td>
       <td className="pr-4 pl-2 py-[10px] text-right">
         <button
-          className="px-3 py-1.5 text-[12px] font-semibold rounded-[6px] border border-[#334155] text-[#a3a3a3] hover:text-[#e34c4c] hover:border-[#e34c4c]/40 hover:bg-[#e34c4c]/10 disabled:opacity-50 transition-colors"
+          className="px-3 py-1.5 text-[12px] font-semibold rounded-[6px] border border-input text-muted-foreground hover:text-[#e34c4c] hover:border-[#e34c4c]/40 hover:bg-[#e34c4c]/10 disabled:opacity-50 transition-colors"
           disabled={cancelling}
           onClick={async () => {
             setCancelling(true);
@@ -235,8 +235,8 @@ function OrderRow({
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-[#a3a3a3]">
-      <span className="text-[13px] text-[#a3a3a3]">{text}</span>
+    <div className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
+      <span className="text-[13px] text-muted-foreground">{text}</span>
     </div>
   );
 }

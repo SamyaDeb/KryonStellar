@@ -1,0 +1,294 @@
+.traders {
+  height: 460svh;
+  --arrival: 0;
+  --launch: 0;
+  --burst: 0;
+  --footer-cta: 0;
+}
+#footer {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+}
+.traders .pin {
+  isolation: isolate;
+}
+.reviews,
+.review-sky,
+.specks,
+.crowd,
+.tunnel,
+.tunnel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reviews {
+  opacity: calc(1 - var(--launch));
+  transform: scale(calc(1 + 0.22 * var(--launch)));
+  overflow: clip;
+}
+.review-sky {
+  opacity: var(--sky);
+  background:
+    radial-gradient(ellipse 43% 47% at 50% 17%, #424ecc, #1c2269a6 33%, #090e42a6 56%, transparent),
+    radial-gradient(ellipse at 50% 26%, #101540, transparent 73%);
+}
+.specks {
+  fill: #a2b2fc;
+  opacity: 0.46;
+  height: 106%;
+  transform: translateY(calc(-6% * var(--pan)));
+}
+.crowd .near {
+  transform: translate(calc(9% - 8% * var(--pan)), calc(27% - 28% * var(--rise)));
+}
+.crowd .far {
+  transform: translate(calc(-9% + 11% * var(--pan)), calc(2% - 3% * var(--rise)));
+}
+.crowd .middle {
+  transform: translate(calc(-8% + 10% * var(--pan)), calc(2% - 3% * var(--rise)));
+}
+.long-arc,
+.high-arc {
+  stroke-dasharray: 1;
+}
+.long-arc {
+  stroke-dashoffset: calc(1 - var(--lower));
+  opacity: calc(1 - var(--upper-spark));
+}
+.high-arc {
+  stroke-dashoffset: calc(1 - var(--upper));
+  opacity: var(--upper);
+}
+.comet {
+  stroke-dasharray: 0.12 0.88;
+  filter: drop-shadow(0 0 6px #ff823c) drop-shadow(0 0 14px #fc632b);
+}
+.long-arc .comet {
+  stroke-dashoffset: calc(-0.88 * var(--lower-spark));
+  opacity: calc(var(--lower) - var(--lower-spark));
+}
+.high-arc .comet {
+  stroke-dashoffset: calc(-0.88 * var(--upper-spark));
+  opacity: var(--upper-spark);
+}
+.flare {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 192rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: calc(45deg * var(--pan));
+  opacity: var(--flare);
+  background: radial-gradient(closest-side, white, #c6cdff85 12%, #cad6ff30 48%, transparent);
+}
+.flare:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(transparent 0 24deg, #fff 27deg, transparent 30deg);
+  mask-image: radial-gradient(closest-side, white, transparent);
+}
+.review-heading,
+.final-message {
+  position: absolute;
+  left: 50%;
+  text-align: center;
+  translate: -50% -50%;
+}
+.review-heading {
+  top: 50%;
+  width: 100%;
+  opacity: calc(0.2 + 0.8 * var(--arrival));
+  transform: translateY(calc(40rem * (1 - var(--arrival))));
+  text-shadow: 0 0 24px #01010d55;
+}
+.review-heading p {
+  margin: 38rem auto 0;
+  max-width: min(350rem, 85vw);
+}
+.review-cards {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1512em;
+  height: 850em;
+  font-size: min(1rem, 0.11765svh);
+  translate: -50% 0;
+  transform: translate(calc(11% - 13% * var(--pan)), calc((var(--cards) - 1) * 39%));
+  opacity: var(--cards);
+}
+.review-cards article {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 14em;
+  color: #e0e1f9;
+  border: 1px solid #ffffff12;
+  background: linear-gradient(140deg, #303151ab, #171836a1);
+  box-shadow: 0 7em 20em #02021817;
+  border-radius: 11em;
+  line-height: 1.12;
+}
+.review-cards i {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  margin-bottom: 0.85em;
+  border-radius: 50%;
+  font-size: 14em;
+  font-style: normal;
+  color: #a9afff;
+  background: radial-gradient(ellipse at 50% 112%, #a4afff 0 20%, transparent 23%), #04051a;
+  text-shadow: 0 0 7px #7785f0;
+}
+.review-cards p {
+  font-size: 12em;
+  letter-spacing: -0.015em;
+}
+.review-cards article div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 11em;
+}
+.review-cards small {
+  color: #cdcde2;
+  font-size: 9em;
+}
+.review-cards span {
+  font-size: 13em;
+  color: #ffdda3;
+  text-shadow: 0 0 5px #ffc0734a;
+}
+.review-cards article:nth-child(3) div,
+.review-cards article:nth-child(4) div,
+.review-cards article:nth-child(6) div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4em;
+}
+.tunnel {
+  opacity: var(--burst);
+  background: radial-gradient(ellipse at 50% 42%, #01010d 25%, #020416 75%, #061236);
+  font-size: min(100rem, 13.6vw, 12svh);
+  pointer-events: none;
+}
+.tunnel canvas {
+  font-size: inherit;
+}
+.final-message {
+  top: 53%;
+  width: 100%;
+  font-size: inherit;
+  line-height: 1;
+}
+.final-message h2 {
+  background: none;
+  font-size: inherit;
+  line-height: 0.99;
+  letter-spacing: -0.017em;
+}
+.final-message h2 span {
+  display: block;
+  background: linear-gradient(157deg, #f6f6fa, #aeaec9);
+  background-clip: text;
+  opacity: var(--ready);
+}
+.final-message h2 span + span {
+  opacity: var(--dive);
+}
+.final-message .btn {
+  display: flex;
+  visibility: hidden;
+  width: fit-content;
+  margin: min(36rem, 5svh) auto 0;
+  font-size: 15rem;
+  gap: 7rem;
+  opacity: var(--footer-cta);
+  transform: translateY(calc(18rem * (1 - var(--footer-cta))));
+  pointer-events: auto;
+}
+.traders[data-finished] .btn {
+  visibility: visible;
+}
+.final-message .btn svg {
+  width: 15rem;
+}
+@media (max-width: 850px) {
+  .traders {
+    height: 390svh;
+  }
+  .traders .pin {
+    height: 100dvh;
+  }
+  .review-cards {
+    font-size: min(0.19vw, 0.09svh);
+    top: 5%;
+    transform: translate(calc(13% - 7% * var(--pan)), calc((var(--cards) - 1) * 48%));
+  }
+  .review-cards article:nth-child(2) {
+    translate: 73em -40em;
+  }
+  .review-cards article:nth-child(3) {
+    translate: 0 34em;
+  }
+  .review-cards article:nth-child(4) {
+    translate: -96em -21em;
+  }
+  .review-cards article:nth-child(5) {
+    translate: -120em 14em;
+  }
+  .review-heading p {
+    font-size: 16rem;
+    margin-top: 27rem;
+    max-width: min(78vw, 340rem);
+  }
+  .crowd {
+    top: auto;
+    width: 200vw;
+    left: 50%;
+    translate: -50% 0;
+    height: min(55%, 118vw);
+    mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+  }
+  .crowd .near {
+    transform: translate(calc(-5% - 3% * var(--pan)), calc(16% - 8% * var(--rise)));
+  }
+  .crowd .far {
+    transform: translate(5%, 0);
+  }
+  .crowd .middle {
+    transform: translate(0, -8%);
+  }
+  .review-sky {
+    background: radial-gradient(ellipse at 50% 18%, #3a49be, #0c1039 35%, transparent 70%);
+  }
+  .flare {
+    width: 137rem;
+  }
+  .final-message .btn {
+    margin-top: min(37rem, 8vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .traders,
+  .traders .pin {
+    height: auto;
+  }
+  .traders .pin,
+  .reviews,
+  .tunnel {
+    position: relative;
+  }
+  .reviews,
+  .tunnel {
+    height: 100svh;
+    overflow: clip;
+  }
+}

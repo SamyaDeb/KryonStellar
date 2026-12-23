@@ -38,7 +38,7 @@ export function FundingHistoryTable({ marketFilter }: { marketFilter: number | "
     <div className="overflow-x-auto no-scrollbar">
     <table className="w-full min-w-[460px] text-[12px] tabular">
       <thead>
-        <tr className="text-[10px] text-[#737373] font-semibold uppercase tracking-wider">
+        <tr className="text-[10px] text-subtle font-semibold uppercase tracking-wider">
           {cols.map((h, i) => (
             <th
               key={h}
@@ -56,12 +56,12 @@ export function FundingHistoryTable({ marketFilter }: { marketFilter: number | "
           const positive = p.amount >= 0;
           const onChain = p.txHash && !p.txHash.startsWith("0x000");
           return (
-            <tr key={`${p.marketId}-${p.createdAt}`} className="border-t border-[#2A2A31] hover:bg-white/[0.02] transition-colors">
-              <td className="pl-4 pr-2 py-[10px] text-left text-[#a3a3a3]">
+            <tr key={`${p.marketId}-${p.createdAt}`} className="border-t border-border hover:bg-white/[0.02] transition-colors">
+              <td className="pl-4 pr-2 py-[10px] text-left text-muted-foreground">
                 {new Date(p.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
               </td>
               <td className="px-3 py-[10px] text-left">
-                <MarketCell marketId={p.marketId} size={15} className="font-semibold text-[#f5f5f5]" />
+                <MarketCell marketId={p.marketId} size={15} className="font-semibold text-foreground" />
               </td>
               <td className="px-3 py-[10px] text-right font-medium font-mono">
                 <span className={positive ? "text-[#1fae5b]" : "text-[#e34c4c]"}>
@@ -74,12 +74,12 @@ export function FundingHistoryTable({ marketFilter }: { marketFilter: number | "
                     href={`${STELLAR_EXPERT_URL}/tx/${p.txHash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[#a3a3a3] underline decoration-dotted underline-offset-4 hover:text-[#f5f5f5]"
+                    className="font-mono text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-foreground"
                   >
                     {p.txHash.slice(0, 8)}…
                   </a>
                 ) : (
-                  <span className="text-[#737373]">—</span>
+                  <span className="text-subtle">—</span>
                 )}
               </td>
             </tr>
@@ -93,8 +93,8 @@ export function FundingHistoryTable({ marketFilter }: { marketFilter: number | "
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-[#a3a3a3]">
-      <span className="text-[13px] text-[#a3a3a3]">{text}</span>
+    <div className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
+      <span className="text-[13px] text-muted-foreground">{text}</span>
     </div>
   );
 }

@@ -1,0 +1,25 @@
+:root { color-scheme: dark; --base: #19191a; --panel: #22232a; --line: #3e404a; --ink: #f5f5f5; --muted: #bbbcc7; --accent: #c9cfec; font: 16px/1.5 Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--ink); }
+header { padding: 1.1rem max(1rem, calc((100vw - 62rem) / 2)); display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.35rem; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.brand { font-size: 1.3rem; font-weight: 760; color: var(--ink); text-decoration: none; }
+header > :last-child { margin-left: auto; }
+main { width: min(62rem, calc(100% - 2rem)); margin: clamp(2.5rem, 8vw, 6rem) auto; }
+.intro { max-width: 40rem; }
+h1 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.065em; line-height: 1.04; margin: 0; }
+h2 { margin: .15rem 0 .7rem; font-size: 1.45rem; letter-spacing: -.035em; }
+p, .step { color: var(--muted); }
+.accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.2rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+section { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+section + section { border-left: 1px solid var(--line); }
+.step { font-size: .88rem; }
+output { display: block; min-height: 3.2em; font: .85rem/1.55 ui-monospace, monospace; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0; }
+button { font: inherit; font-size: .9rem; cursor: pointer; border-radius: 7px; padding: .51rem .75rem; border: 1px solid transparent; background: var(--accent); color: #171824; font-weight: 650; }
+button.secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); }
+#status { color: var(--ink); border-left: 3px solid var(--accent); margin-top: 1.25rem; padding: .45rem .85rem; }
+.note { max-width: 45rem; font-size: .91rem; }
+@media (max-width: 42rem) { .accounts { grid-template-columns: 1fr; } section + section { border-left: 0; border-top: 1px solid var(--line); } }

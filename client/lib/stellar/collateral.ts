@@ -127,7 +127,7 @@ export async function hasTrustline(address: string, asset: CollateralAsset): Pro
 }
 
 /**
- * Opens a trustline for a classic asset, signed in Freighter.
+ * Opens a trustline for a classic asset, signed by the active wallet.
  *
  * Stellar accounts cannot hold an issued asset without one, so this is a hard
  * prerequisite for depositing anything but the native wrapper. Telling a trader
@@ -148,7 +148,7 @@ export async function addTrustline(address: string, asset: CollateralAsset): Pro
   const { Asset, Operation, TransactionBuilder, Horizon, BASE_FEE } = await import(
     "@stellar/stellar-sdk"
   );
-  const { freighterSignTx } = await import("./freighter");
+  const { walletSignTx } = await import("./signer");
 
   const horizon = new Horizon.Server(NETWORK.horizonUrl);
   const account = await horizon.loadAccount(address);
@@ -160,7 +160,7 @@ export async function addTrustline(address: string, asset: CollateralAsset): Pro
     .setTimeout(120)
     .build();
 
-  const signedXdr = await freighterSignTx(tx.toXDR());
+  const signedXdr = await walletSignTx(tx.toXDR(), address);
   const signed = TransactionBuilder.fromXDR(signedXdr, NETWORK.passphrase);
   const res = await horizon.submitTransaction(signed);
   return res.hash;
