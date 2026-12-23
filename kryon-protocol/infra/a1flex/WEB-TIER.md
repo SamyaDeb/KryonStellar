@@ -12,9 +12,9 @@ at once:
 
 | Deployment | `/api/ready` |
 |---|---|
-| `www.kryonprotocol.live` (Vercel) | `503 readiness_unavailable` |
-| `client-eight-mu-71.vercel.app` (Vercel) | `503 readiness_unavailable` |
-| `kryon-client.kryon.workers.dev` (CF Workers) | `503 readiness_unavailable` |
+| Custom domain (then on Vercel) | `503 readiness_unavailable` |
+| Default Vercel address | `503 readiness_unavailable` |
+| Cloudflare Workers | `503 readiness_unavailable` |
 
 One cause: the database moved to the services VM with
 `listen_addresses=localhost`. **No serverless web tier can reach it.** They have
