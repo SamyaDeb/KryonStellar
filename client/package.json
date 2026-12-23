@@ -76,6 +76,7 @@
   },
   "overrides": {
     "axios": "1.16.1",
+    "es-toolkit": "^1.53.1",
     "postcss": "8.5.15"
   }
 }
