@@ -49,6 +49,18 @@ On Testnet the browser checks Horizon and requests public XLM funding from Frien
 bun run dev        # http://localhost:3000/  (Launch App opens /trade/XLM-PERP)
 ```
 
+### Local order book
+
+The order book is read from Postgres, so it is empty until something quotes. For a moving book without keys or on-chain settlement, create a database whose name ends in `_local`, point `DATABASE_URL` in `.env.local` at it, and apply the migrations:
+
+```bash
+createdb -h 127.0.0.1 kryon_local
+(cd ../kryon-protocol && DATABASE_URL="postgresql://$USER@127.0.0.1:5432/kryon_local" npx prisma migrate deploy)
+npm run dev:maker      # quotes XLM-PERP around the real price until you stop it
+```
+
+These are demo orders that can never settle. The script refuses to run against any other database.
+
 ### Off-chain services (run for live prices & fills)
 
 ```bash
