@@ -8,7 +8,7 @@ const config: Config = {
   favicon: "img/favicon.svg",
 
   // Served from the same deployment as the trading client, under /docs.
-  url: "https://client-eight-mu-71.vercel.app",
+  url: "https://kryonprotocol.live",
   baseUrl: "/docs/",
   // Emit non-trailing-slash routes so they line up with Next's default
   // trailing-slash handling + the /docs rewrites in client/next.config.ts.
