@@ -8,7 +8,7 @@ import {
   type SignedCancelPayload,
   type SignedOrderPayload,
 } from "./signing-message";
-import { freighterSignMessage } from "@/lib/stellar/freighter";
+import { walletSignMessage } from "@/lib/stellar/signer";
 import { NETWORK } from "@/config";
 import { apiFetch } from "@/lib/api";
 
@@ -28,7 +28,7 @@ export async function submitOrder(intent: OrderIntent): Promise<{ ok: boolean; e
     const pubkeyHex = pubkeyHexFromAddress(intent.owner);
     const jsonPayload = orderIntentToJson(intent) as Omit<SignedOrderPayload, "signature">;
     const message = orderSettlementMessage(NETWORK.passphrase, pubkeyHex, jsonPayload);
-    const signature = await freighterSignMessage(message, intent.owner);
+    const signature = await walletSignMessage(message, intent.owner);
     const payload: SignedOrderPayload = {
       ...jsonPayload,
       signature,
@@ -50,7 +50,7 @@ export async function submitOrder(intent: OrderIntent): Promise<{ ok: boolean; e
 
 export async function cancelOrderOnMatcher(owner: string, nonce: bigint): Promise<void> {
   try {
-    const signature = await freighterSignMessage(cancelSigningMessage(owner, nonce), owner);
+    const signature = await walletSignMessage(cancelSigningMessage(owner, nonce), owner);
     const payload: SignedCancelPayload = { owner, nonce: nonce.toString(), signature };
     await apiFetch(`/api/orders/cancel`, {
       method: "POST",

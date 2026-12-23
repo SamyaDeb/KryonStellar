@@ -8,7 +8,7 @@ import {
   xdr,
 } from "@stellar/stellar-sdk";
 import { getRpcServer, NETWORK_PASSPHRASE } from "./client";
-import { freighterSignTx } from "./freighter";
+import { walletSignTx } from "./signer";
 
 const FEE = "500000"; // 0.05 XLM — generous for Soroban ops
 const TIMEOUT = 30;
@@ -61,7 +61,7 @@ export async function invokeContract(
     simResult
   ).build().toXDR();
 
-  const signedXdr = await freighterSignTx(preparedXdr);
+  const signedXdr = await walletSignTx(preparedXdr, sourcePublicKey);
 
   const sendResult = await server.sendTransaction(
     TransactionBuilder.fromXDR(signedXdr, NETWORK_PASSPHRASE) as Transaction

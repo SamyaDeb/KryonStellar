@@ -100,8 +100,8 @@ export function OrderBook({ market }: { market: MarketConfig }) {
   const tabCls = (active: boolean) =>
     `flex-1 h-full text-center text-[13px] font-semibold relative transition-colors ${
       active
-        ? "text-[#f5f5f5] after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-[-1px] after:h-[2px] after:bg-[#ff9440]"
-        : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+        ? "active-tab"
+        : "text-muted-foreground hover:text-foreground"
     }`;
 
   const onPriceClick = (price: number) => setSelectedPrice(marketId, price);
@@ -160,7 +160,7 @@ export function OrderBook({ market }: { market: MarketConfig }) {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Tabs */}
-      <div className="mx-[8px] flex h-[46px] border-b border-[#3a3a42] shrink-0">
+      <div className="mx-[8px] flex h-[46px] border-b border-border shrink-0">
         {(["Order Book", "Trades"] as const).map((t) => (
           <button key={t} className={tabCls(activeTab === t)} onClick={() => setActiveTab(t)}>
             {t}
@@ -171,11 +171,11 @@ export function OrderBook({ market }: { market: MarketConfig }) {
       {activeTab === "Order Book" ? (
         <>
           {/* Sub-controls */}
-          <div className="flex items-center justify-between px-[8px] py-[7px] shrink-0 font-mono text-[12px] font-semibold text-[#f5f5f5]">
+          <div className="flex items-center justify-between px-[8px] py-[7px] shrink-0 font-mono text-[12px] font-semibold text-foreground">
             <div className="flex items-center gap-[6px]">
               <div className="relative">
                 <button
-                  className="flex items-center gap-[7px] hover:text-[#f5f5f5] transition-colors"
+                  className="flex items-center gap-[7px] hover:text-foreground transition-colors"
                   onClick={() => setTickOpen((v) => !v)}
                 >
                   {formatTick(tick)} <CaretIcon />
@@ -183,13 +183,13 @@ export function OrderBook({ market }: { market: MarketConfig }) {
                 {tickOpen && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setTickOpen(false)} />
-                    <div className="absolute left-0 top-full mt-1 z-50 rounded-[8px] border border-[#334155] bg-[#212128] p-1 shadow-[0_10px_30px_rgba(0,0,0,.5)]">
+                    <div className="absolute left-0 top-full mt-1 z-50 rounded-[8px] border border-input bg-card p-1 shadow-[0_10px_30px_rgba(0,0,0,.5)]">
                       {TICKS.map((t, i) => (
                         <button
                           key={t}
                           onClick={() => { setTickIdx(i); setTickOpen(false); }}
                           className={`block w-full text-left px-3 py-[5px] rounded-[5px] transition-colors ${
-                            i === safeTickIdx ? "text-[#f5f5f5] bg-[#212128]" : "text-[#a3a3a3] hover:text-[#f5f5f5] hover:bg-[#212128]"
+                            i === safeTickIdx ? "text-foreground bg-card" : "text-muted-foreground hover:text-foreground hover:bg-card"
                           }`}
                         >
                           {formatTick(t)}
@@ -202,12 +202,12 @@ export function OrderBook({ market }: { market: MarketConfig }) {
             </div>
             <div className="flex items-center gap-[8px]">
               <button
-                className="flex items-center gap-[8px] text-[#f5f5f5] hover:text-[#f5f5f5] transition-colors"
+                className="flex items-center gap-[8px] text-foreground hover:text-foreground transition-colors"
                 onClick={() => setDenomQuote((v) => !v)}
                 title="Toggle size denomination"
               >
                 {denomQuote ? <UsdcLogo size={13} /> : logoFor(market.baseAsset, 13)} {unit}{" "}
-                <Shuffle size={13} className="text-[#a3a3a3]" />
+                <Shuffle size={13} className="text-muted-foreground" />
               </button>
               <button
                 className="hover:opacity-80 transition-opacity"
@@ -238,11 +238,11 @@ export function OrderBook({ market }: { market: MarketConfig }) {
 
           {/* Spread row */}
           <div
-            className="grid grid-cols-3 px-[8px] py-[7px] bg-[#212128] font-mono text-[11.5px] font-semibold shrink-0"
+            className="grid grid-cols-3 px-[8px] py-[7px] bg-card font-mono text-[11.5px] font-semibold shrink-0"
           >
-            <span className="font-medium text-[#f5f5f5]">{spreadAbs ?? "—"}</span>
-            <span className="text-center text-[#f5f5f5]">Spread</span>
-            <span className="text-right text-[#f5f5f5]">{spreadPct}</span>
+            <span className="font-medium text-foreground">{spreadAbs ?? "—"}</span>
+            <span className="text-center text-foreground">Spread</span>
+            <span className="text-right text-foreground">{spreadPct}</span>
           </div>
 
           {viewMode !== "asks" && Bids}
@@ -251,7 +251,7 @@ export function OrderBook({ market }: { market: MarketConfig }) {
         /* Trades tab */
         <div className="flex flex-col flex-1 overflow-hidden">
           <div
-            className="grid grid-cols-3 px-[8px] py-[6px] font-mono text-[11px] text-[#9fb0c9] border-b border-[#2A2A31] shrink-0"
+            className="grid grid-cols-3 px-[8px] py-[6px] font-mono text-[11px] text-[#9fb0c9] border-b border-border shrink-0"
             style={{ letterSpacing: ".02em" }}
           >
             <span>Price</span>
@@ -261,7 +261,7 @@ export function OrderBook({ market }: { market: MarketConfig }) {
           <div className="flex-1 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
             {trades.length === 0 ? (
               <div className="flex items-center justify-center h-16">
-                <span className="text-[11px] text-[#737373]">No trades yet</span>
+                <span className="text-[11px] text-subtle">No trades yet</span>
               </div>
             ) : (
               trades.map((t, i) => (
@@ -277,15 +277,15 @@ export function OrderBook({ market }: { market: MarketConfig }) {
                         ? "text-[#54bd7c]"
                         : t.side === "sell"
                           ? "text-[#e06a6a]"
-                          : "text-[#a3a3a3]"
+                          : "text-muted-foreground"
                     }
                   >
                     {parseFloat(t.price).toFixed(market.priceDecimals)}
                   </span>
-                  <span className="text-right text-[#f5f5f5]">
+                  <span className="text-right text-foreground">
                     {fmt(tradeMetric(t.price, t.size))}
                   </span>
-                  <span className="text-right text-[#a3a3a3]">
+                  <span className="text-right text-muted-foreground">
                     {new Date(t.timestamp).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -352,8 +352,8 @@ function BookRow({
       <span className={`relative z-10 ${side === "ask" ? "text-[#ff5d5d]" : "text-[#42e783]"}`}>
         {level.price.toFixed(priceDecimals)}
       </span>
-      <span className="relative z-10 text-right text-[#f5f5f5]">{fmt(level.metric)}</span>
-      <span className="relative z-10 text-right text-[#f5f5f5]">{fmt(level.cum)}</span>
+      <span className="relative z-10 text-right text-foreground">{fmt(level.metric)}</span>
+      <span className="relative z-10 text-right text-foreground">{fmt(level.cum)}</span>
     </div>
   );
 }
@@ -372,8 +372,8 @@ function EmptyRows({ count, side }: { count: number; side: "ask" | "bid" }) {
             className={`h-[5px] rounded-full opacity-[0.06] ${side === "ask" ? "bg-[#e06a6a]" : "bg-[#54bd7c]"}`}
             style={{ width: widths[i % widths.length] }}
           />
-          <div className="h-[5px] rounded-full bg-[#334155] opacity-[0.06] ml-auto" style={{ width: 36 }} />
-          <div className="h-[5px] rounded-full bg-[#334155] opacity-[0.06] ml-auto" style={{ width: 44 }} />
+          <div className="h-[5px] rounded-full bg-input opacity-[0.06] ml-auto" style={{ width: 36 }} />
+          <div className="h-[5px] rounded-full bg-input opacity-[0.06] ml-auto" style={{ width: 44 }} />
         </div>
       ))}
     </>

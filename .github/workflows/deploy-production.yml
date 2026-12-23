@@ -20,6 +20,8 @@ on:
     branches: [main]
     paths:
       - "client/**"
+      - "KryonLanding/**"
+      - "kryon-protocol/infra/passkey-spike/**"
       - "docs/**"
       - ".github/workflows/deploy-production.yml"
       - ".github/actions/setup-client/**"

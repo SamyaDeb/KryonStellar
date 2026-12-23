@@ -89,6 +89,7 @@ The authorisation graph is strict: `Engine.open_position` requires the order gat
 
 ```
 .
+├── KryonLanding/            React and Vite homepage, built into client/public/landing
 ├── client/                  Next.js 16 trading terminal, API routes, off-chain service scripts
 │   ├── app/                 App Router pages (trade, portfolio, markets) + /api routes
 │   ├── features/            Trade terminal, chart, wallet, navbar feature modules
@@ -149,6 +150,8 @@ These contracts predate `upgrade()` and cannot be patched, so the product no lon
 
 ### 1. Run the client
 
+For the homepage and documentation, follow the [landing page setup](KryonLanding/README.md#run-the-integrated-site). The client builds the homepage automatically on `npm run dev` and `npm run build`.
+
 ```bash
 cd client
 npm install
@@ -162,7 +165,7 @@ ORACLE_PUBLISHER_SECRET="S…"                                 # authorized orac
 ```
 
 ```bash
-npm run dev        # http://localhost:3000  →  /trade/XLM-PERP
+npm run dev        # http://localhost:3000/  (Launch App opens /trade/XLM-PERP)
 ```
 
 Order and market data flows through the app's own same-origin `/api` routes, no separate matcher/indexer URL is needed.
@@ -221,7 +224,7 @@ repository.
 GitHub Actions workflows (`.github/workflows/`):
 
 - **`ci.yml`**: client lint, typecheck, `npm audit`, production gate, build, plus protocol Rust checks on PRs and pushes to `main`
-- **`deploy-production.yml`**: on pushes to `main` (paths `client/**`, `docs/**`), runs a readiness gate, then deploys to the services VM over SSH and checks `/api/ready?network=testnet`
+- **`deploy-production.yml`**: on pushes to `main` (paths `client/**`, `KryonLanding/**`, `docs/**`), runs a readiness gate, then deploys to the services VM over SSH and checks `/api/ready?network=testnet`
 - **`preflight.yml`**: manual gate (type `testnet`) that builds with the production env and runs `production:gate --runtime`, which requires the app/WS URLs, database, settlement key and Redis
 - **`production-validation.yml`**: manual (type `production`); validates the live app: security headers, readiness, core APIs, websocket reconnect storms, market-data soak, and required E2E evidence links
 - **`codeql.yml`** + **`dependency-review.yml`** + Dependabot: static security analysis and weekly dependency updates

@@ -69,20 +69,20 @@ function MarketRow({ market }: { market: MarketConfig }) {
   const oi = data ? data.longOI + data.shortOI : null;
 
   return (
-    <div className="flex flex-col gap-3 border-b border-[#2A2A31] px-4 py-4 last:border-b-0 transition-colors hover:bg-white/[0.02] md:grid md:grid-cols-[1.5fr_.9fr_.7fr_.9fr_.9fr_.6fr_.7fr] md:items-center md:gap-0">
+    <div className="flex flex-col gap-3 border-b border-border px-4 py-4 last:border-b-0 transition-colors hover:bg-indigo-400/[0.06] md:grid md:grid-cols-[1.5fr_.9fr_.7fr_.9fr_.9fr_.6fr_.7fr] md:items-center md:gap-0">
       <div className="flex items-center justify-between gap-2 md:block">
         <div className="flex flex-col gap-1">
           <span className="flex items-center gap-2 text-[14px] font-semibold">
             {logoFor(market.baseAsset, 18)}
             {market.symbol}
           </span>
-          <span className="text-[12px] text-[#a3a3a3]">
+          <span className="text-[12px] text-muted-foreground">
             {market.baseAsset} perpetual settled in {market.quoteAsset}
           </span>
         </div>
         <Link
           href={`/trade/${market.symbol}`}
-          className="inline-flex shrink-0 rounded-[6px] border border-[#2A2A31] bg-[#19191A] px-3 py-2 text-[12px] font-semibold text-[#f5f5f5] transition-colors hover:border-[#475569] md:hidden"
+          className="inline-flex shrink-0 market-link rounded-[6px] border px-3 py-2 text-[12px] font-semibold md:hidden"
         >
           Trade
         </Link>
@@ -90,7 +90,7 @@ function MarketRow({ market }: { market: MarketConfig }) {
 
       <div className="grid grid-cols-2 gap-y-2 text-[13px] md:contents">
         <MarketStat label="Price">
-          <span className="font-mono text-[#f5f5f5]">
+          <span className="font-mono text-foreground">
             {data ? formatMarketUsd(market, data.lastPrice) : "—"}
           </span>
         </MarketStat>
@@ -98,7 +98,7 @@ function MarketRow({ market }: { market: MarketConfig }) {
           <span
             className={`font-mono ${
               data?.changePct == null
-                ? "text-[#737373]"
+                ? "text-subtle"
                 : data.changePct >= 0
                 ? "text-[#1fae5b]"
                 : "text-[#ff4d5f]"
@@ -108,20 +108,20 @@ function MarketRow({ market }: { market: MarketConfig }) {
           </span>
         </MarketStat>
         <MarketStat label="24h Volume">
-          <span className="font-mono text-[#f5f5f5]">{data ? formatVolume(data.volume) : "—"}</span>
+          <span className="font-mono text-foreground">{data ? formatVolume(data.volume) : "—"}</span>
         </MarketStat>
         <MarketStat label="Open Interest">
-          <span className="font-mono text-[#f5f5f5]">{oi !== null ? formatVolume(oi) : "—"}</span>
+          <span className="font-mono text-foreground">{oi !== null ? formatVolume(oi) : "—"}</span>
         </MarketStat>
         <MarketStat label="Leverage">
-          <span className="font-mono text-[#f5f5f5]">{leverageLabel(market.maxLeverageBps)}</span>
+          <span className="font-mono text-foreground">{leverageLabel(market.maxLeverageBps)}</span>
         </MarketStat>
       </div>
 
       <div className="hidden text-right md:block">
         <Link
           href={`/trade/${market.symbol}`}
-          className="inline-flex rounded-[6px] border border-[#2A2A31] bg-[#19191A] px-3 py-2 text-[12px] font-semibold text-[#f5f5f5] transition-colors hover:border-[#475569]"
+          className="inline-flex market-link rounded-[6px] border px-3 py-2 text-[12px] font-semibold"
         >
           Trade
         </Link>
@@ -135,7 +135,7 @@ function MarketRow({ market }: { market: MarketConfig }) {
 function MarketStat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 md:block">
-      <span className="text-[10px] uppercase tracking-wider text-[#737373] md:hidden">{label}</span>
+      <span className="text-[10px] uppercase tracking-wider text-subtle md:hidden">{label}</span>
       {children}
     </div>
   );
@@ -158,13 +158,13 @@ export function MarketsTable({ markets }: { markets: MarketConfig[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search markets…"
           aria-label="Search markets"
-          className="w-full max-w-[280px] rounded-[6px] border border-[#2A2A31] bg-[#212128] px-3 py-2 text-[13px] text-[#f5f5f5] outline-none placeholder:text-[#737373] focus:border-[#475569]"
+          className="w-full max-w-[280px] rounded-[6px] border border-border bg-card px-3 py-2 text-[13px] text-foreground outline-none placeholder:text-subtle focus:border-ring focus:ring-2 focus:ring-ring/15"
         />
       )}
 
-      <div className="overflow-hidden rounded-[10px] border border-[#2A2A31] bg-[#212128]">
+      <div className="app-card overflow-hidden rounded-[10px] border">
         {/* Column header — desktop only */}
-        <div className="hidden grid-cols-[1.5fr_.9fr_.7fr_.9fr_.9fr_.6fr_.7fr] border-b border-[#2A2A31] px-4 py-3 text-[11px] uppercase tracking-[.08em] text-[#737373] md:grid">
+        <div className="hidden grid-cols-[1.5fr_.9fr_.7fr_.9fr_.9fr_.6fr_.7fr] border-b border-border px-4 py-3 text-[11px] uppercase tracking-[.08em] text-subtle md:grid">
           <div>Market</div>
           <div>Price</div>
           <div>24h</div>
@@ -175,7 +175,7 @@ export function MarketsTable({ markets }: { markets: MarketConfig[] }) {
         </div>
 
         {visible.length === 0 ? (
-          <div className="px-4 py-8 text-center text-[13px] text-[#737373]">
+          <div className="px-4 py-8 text-center text-[13px] text-subtle">
             No markets match “{query}”
           </div>
         ) : (
@@ -186,7 +186,7 @@ export function MarketsTable({ markets }: { markets: MarketConfig[] }) {
         )}
       </div>
 
-      <p className="flex items-center gap-1.5 text-[12px] text-[#737373]">
+      <p className="flex items-center gap-1.5 text-[12px] text-subtle">
         <UsdcLogo size={13} /> All markets are settled in USDC.
       </p>
     </>

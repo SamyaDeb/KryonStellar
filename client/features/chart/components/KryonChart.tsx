@@ -70,7 +70,7 @@ export function KryonChart({ symbol, marketSymbol, priceDecimals, position, orde
   }
 
   return (
-    <div ref={shellRef} className="flex flex-col h-full overflow-hidden rounded-none bg-[#19191A]">
+    <div ref={shellRef} className="flex flex-col h-full overflow-hidden rounded-none bg-background">
       {/* Top bar — timeframe & chart type drive the TradingView widget */}
       <ChartTopBar
         timeframe={timeframe}
@@ -89,7 +89,7 @@ export function KryonChart({ symbol, marketSymbol, priceDecimals, position, orde
 
       {/* Bottom bar */}
       <div className="flex items-center justify-end px-4 py-[6px] shrink-0">
-        <span className="text-[11px] font-mono text-[#525252]">{utcTime}</span>
+        <span className="text-[11px] font-mono text-subtle">{utcTime}</span>
       </div>
     </div>
   )
@@ -129,7 +129,7 @@ function ChartOverlay({
   const asks = orders.filter((o) => o.side === 'sell').sort((a, b) => a.price - b.price)
 
   return (
-    <div className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[220px] flex-col gap-1.5 rounded-[8px] border border-[#2A2A31] bg-[#19191A]/85 px-2.5 py-2 backdrop-blur-sm">
+    <div className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[220px] flex-col gap-1.5 rounded-[8px] border border-border bg-background/85 px-2.5 py-2 backdrop-blur-sm">
       {position && (
         <>
           <div className="flex items-center gap-1.5">
@@ -143,7 +143,7 @@ function ChartOverlay({
               {position.side.toUpperCase()}
             </span>
             {position.leverage ? (
-              <span className="font-mono text-[10px] text-[#a3a3a3]">{position.leverage}×</span>
+              <span className="font-mono text-[10px] text-muted-foreground">{position.leverage}×</span>
             ) : null}
             {position.unrealizedPnl !== undefined && (
               <span
@@ -163,15 +163,15 @@ function ChartOverlay({
       )}
 
       {orders.length > 0 && (
-        <div className={position ? 'mt-1 border-t border-[#2A2A31] pt-1.5' : ''}>
-          <span className="text-[9.5px] font-semibold uppercase tracking-wider text-[#737373]">
+        <div className={position ? 'mt-1 border-t border-border pt-1.5' : ''}>
+          <span className="text-[9.5px] font-semibold uppercase tracking-wider text-subtle">
             Resting ({orders.length})
           </span>
           {/* Nearest few levels per side — the panel is a legend, not the book. */}
           {[...bids.slice(0, 3), ...asks.slice(0, 3)].map((o, i) => (
             <div key={i} className="flex items-center justify-between gap-3 font-mono text-[10.5px]">
               <span className={o.side === 'buy' ? 'text-[#42e783]' : 'text-[#ff5d5d]'}>{px(o.price)}</span>
-              <span className="text-[#737373]">{o.size}</span>
+              <span className="text-subtle">{o.size}</span>
             </div>
           ))}
         </div>
@@ -183,7 +183,7 @@ function ChartOverlay({
 function OverlayRow({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-[10px] text-[#737373]">{label}</span>
+      <span className="text-[10px] text-subtle">{label}</span>
       <span className="font-mono text-[10.5px]" style={{ color: tone }}>
         {value}
       </span>

@@ -48,15 +48,15 @@ export function TradeTerminalGrid({ market }: { market: MarketConfig }) {
       </div>
 
       {/* ── Mobile tab switcher (hidden on desktop) ── */}
-      <div className="sticky top-[40px] z-10 flex shrink-0 border-b border-[#2A2A31] bg-[#19191A] lg:hidden">
+      <div className="sticky top-[40px] z-10 flex shrink-0 border-b border-border bg-background lg:hidden">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setMobileTab(t.key)}
             className={`flex-1 py-3 text-[12.5px] font-semibold transition-colors ${
               mobileTab === t.key
-                ? "text-[#f5f5f5] after:absolute after:bottom-[-1px] after:left-3 after:right-3 after:h-[2px] after:rounded-full after:bg-[#f5f5f5] relative"
-                : "text-[#a3a3a3]"
+                ? "active-tab"
+                : "text-muted-foreground"
             }`}
           >
             {t.label}
@@ -76,7 +76,7 @@ export function TradeTerminalGrid({ market }: { market: MarketConfig }) {
       {!hideOrderBook && (
         <div
           style={{ gridArea: "book" }}
-          className={`${vis("book")} h-[64dvh] min-h-0 flex-col overflow-hidden border border-[#2A2A31] bg-[#19191A] lg:flex lg:h-auto`}
+          className={`${vis("book")} h-[64dvh] min-h-0 flex-col overflow-hidden terminal-panel border border-border lg:flex lg:h-auto`}
         >
           <OrderBook market={market} />
         </div>
@@ -85,7 +85,7 @@ export function TradeTerminalGrid({ market }: { market: MarketConfig }) {
       {/* ── Order ticket ── */}
       <div
         style={{ gridArea: "ticket" }}
-        className={`${vis("ticket")} relative flex-col border border-[#2A2A31] bg-[#19191A] pb-[max(16px,env(safe-area-inset-bottom))] lg:flex lg:overflow-y-auto lg:pb-0`}
+        className={`${vis("ticket")} relative flex-col terminal-panel border border-border pb-[max(16px,env(safe-area-inset-bottom))] lg:flex lg:overflow-y-auto lg:pb-0`}
       >
         <AccountBar />
         <OrderEntry market={market} side={side} setSide={setSide} />
@@ -99,18 +99,18 @@ export function TradeTerminalGrid({ market }: { market: MarketConfig }) {
       {/* ── Mobile sticky Long/Short bar — jumps to the ticket pre-set ── */}
       {mobileTab !== "ticket" && (
         <div
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-[#2A2A31] bg-[#19191A]/95 p-3 backdrop-blur-sm lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-border bg-background/95 p-3 backdrop-blur-sm lg:hidden"
           style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
         >
           <button
             onClick={() => { setSide("buy"); setMobileTab("ticket"); }}
-            className="rounded-[9px] bg-[#1fae5b] py-3 text-[14px] font-semibold text-white"
+            className="rounded-[9px] trade-buy py-3 text-[14px] font-semibold text-white"
           >
             Long / Buy
           </button>
           <button
             onClick={() => { setSide("sell"); setMobileTab("ticket"); }}
-            className="rounded-[9px] bg-[#e8716f] py-3 text-[14px] font-semibold text-white"
+            className="rounded-[9px] trade-sell py-3 text-[14px] font-semibold text-white"
           >
             Short / Sell
           </button>

@@ -42,7 +42,7 @@ export function TradeHistoryTable({ marketFilter }: { marketFilter: number | "al
     <div className="overflow-x-auto no-scrollbar">
     <table className="w-full min-w-[520px] text-[12px] tabular">
       <thead>
-        <tr className="text-[10px] text-[#737373] font-semibold uppercase tracking-wider">
+        <tr className="text-[10px] text-subtle font-semibold uppercase tracking-wider">
           {cols.map((h, i) => (
             <th key={h} className={`py-[9px] whitespace-nowrap ${i === 0 ? "pl-4 pr-2 text-left" : i === 1 ? "px-3 text-left" : i === cols.length - 1 ? "pr-4 pl-2 text-right" : "px-3 text-right"}`}>
               {h}
@@ -54,28 +54,28 @@ export function TradeHistoryTable({ marketFilter }: { marketFilter: number | "al
         {rows.map((f) => {
           const onChain = f.txHash && !f.txHash.startsWith("dbfill");
           return (
-            <tr key={String(f.id)} className="border-t border-[#2A2A31] hover:bg-white/[0.02] transition-colors">
-              <td className="pl-4 pr-2 py-[10px] text-left text-[#a3a3a3]">
+            <tr key={String(f.id)} className="border-t border-border hover:bg-white/[0.02] transition-colors">
+              <td className="pl-4 pr-2 py-[10px] text-left text-muted-foreground">
                 {new Date(f.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
               </td>
               <td className="px-3 py-[10px] text-left">
-                <MarketCell marketId={f.marketId} size={15} className="font-semibold text-[#f5f5f5]" />
+                <MarketCell marketId={f.marketId} size={15} className="font-semibold text-foreground" />
               </td>
-              <td className="px-3 py-[10px] text-right text-[#a3a3a3]">{f.isMaker ? "Maker" : "Taker"}</td>
-              <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">{sizeFor(f.marketId, Number(f.size))}</td>
-              <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">{priceFor(f.marketId, Number(f.price))}</td>
+              <td className="px-3 py-[10px] text-right text-muted-foreground">{f.isMaker ? "Maker" : "Taker"}</td>
+              <td className="px-3 py-[10px] text-right text-foreground font-medium">{sizeFor(f.marketId, Number(f.size))}</td>
+              <td className="px-3 py-[10px] text-right text-foreground font-medium">{priceFor(f.marketId, Number(f.price))}</td>
               <td className="pr-4 pl-2 py-[10px] text-right">
                 {onChain ? (
                   <a
                     href={`${STELLAR_EXPERT_URL}/tx/${f.txHash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[#a3a3a3] underline decoration-dotted underline-offset-4 hover:text-[#f5f5f5]"
+                    className="font-mono text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-foreground"
                   >
                     {f.txHash.slice(0, 8)}…
                   </a>
                 ) : (
-                  <span className="text-[#737373]">—</span>
+                  <span className="text-subtle">—</span>
                 )}
               </td>
             </tr>
@@ -89,8 +89,8 @@ export function TradeHistoryTable({ marketFilter }: { marketFilter: number | "al
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-[#a3a3a3]">
-      <span className="text-[13px] text-[#a3a3a3]">{text}</span>
+    <div className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
+      <span className="text-[13px] text-muted-foreground">{text}</span>
     </div>
   );
 }

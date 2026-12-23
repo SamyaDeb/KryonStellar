@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#19191A",
+  themeColor: "#0b0c18",
   width: "device-width",
   initialScale: 1,
   // Allow pinch-zoom for accessibility; iOS input auto-zoom is prevented via a
@@ -54,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={`${poppins.variable} ${geistMono.variable} dark h-full`}>
-      <body className="min-h-dvh bg-[#19191A] text-[#f5f5f5] antialiased">
+      <body className="min-h-dvh bg-background text-foreground antialiased">
         <Providers network={network}>{children}</Providers>
       </body>
     </html>

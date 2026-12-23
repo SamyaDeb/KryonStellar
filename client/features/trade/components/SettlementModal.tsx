@@ -5,7 +5,7 @@ import { marketById } from "@/components/common/MarketCell";
 import { priceFor, sizeFor } from "@/lib/format";
 import { useWalletStore } from "@/stores/wallet";
 import { STELLAR_EXPERT_URL, NETWORK_LABEL } from "@/config";
-import { freighterSignAuthEntry, isOnExpectedNetwork } from "@/lib/stellar/freighter";
+import { readSettlement, walletSignSettlement, isOnExpectedNetwork } from "@/lib/stellar/signer";
 import { useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 
@@ -129,6 +129,11 @@ function PendingSettlementCard({
   const role = settlement.isMaker ? "Maker" : "Taker";
   const queryClient = useQueryClient();
 
+  let terms;
+  if (address && !settlement.retryNeeded) {
+    try { terms = readSettlement(settlement, address); } catch { /* reject malformed requests below */ }
+  }
+  const invalid = !settlement.retryNeeded && !terms;
   const signSettlement = async () => {
     if (!address || busy) return;
     setBusy(true);
@@ -146,7 +151,7 @@ function PendingSettlementCard({
         if (!onCorrectNetwork) {
           throw new Error(`Freighter is on the wrong network — switch to ${NETWORK_LABEL} and try again.`);
         }
-        signedAuthEntry = await freighterSignAuthEntry(settlement.authEntryXdr);
+        signedAuthEntry = await walletSignSettlement(settlement, address);
       }
       const res = await apiFetch(`/api/settlements/${settlement.id}/sign`, {
         method: "POST",
@@ -199,6 +204,13 @@ function PendingSettlementCard({
           value={`${sizeFor(settlement.marketId, BigInt(settlement.fillSize))} ${baseAssetOf(settlement.marketId)}`}
         />
         <Row label="Price" value={priceFor(settlement.marketId, BigInt(settlement.fillPrice))} />
+        {terms && (
+          <>
+            <Row label={terms.reduceOnly ? "Reduce only" : "Order"} value={`${terms.long ? "Long" : "Short"} ${sizeFor(settlement.marketId, terms.size)} @ ${priceFor(settlement.marketId, terms.limit)}`} />
+            <Row label="Expires" value={new Date(Number(terms.expiry) * 1000).toLocaleString()} />
+          </>
+        )}
+        {invalid && <span role="alert" className="text-xs text-red-300">Unable to verify this settlement.</span>}
         <Row
           label="Status"
           value={settlement.retryNeeded ? "Retry settlement" : "Wallet auth required"}
@@ -211,7 +223,7 @@ function PendingSettlementCard({
         <button
           type="button"
           onClick={signSettlement}
-          disabled={busy}
+          disabled={busy || invalid}
           className="block w-full py-[9px] rounded-[8px] text-center text-[13px] font-semibold text-[#140f07] bg-amber-300 hover:bg-amber-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
         >
           {busy ? (settlement.retryNeeded ? "Retrying..." : "Signing...") : (settlement.retryNeeded ? "Retry Settlement" : "Sign Settlement")}
@@ -245,11 +257,11 @@ function FillCard({
       <div className="flex items-center justify-between px-4 py-3 border-b border-[#1a2a1a]">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-[#1fae5b]" style={{ boxShadow: "0 0 6px rgba(31,174,91,.7)" }} />
-          <span className="text-[13px] font-semibold text-[#f5f5f5]">
+          <span className="text-[13px] font-semibold text-foreground">
             Order Filled
           </span>
         </div>
-        <button onClick={onDismiss} className="text-[#737373] hover:text-[#a3a3a3] text-lg leading-none">
+        <button onClick={onDismiss} className="text-subtle hover:text-muted-foreground text-lg leading-none">
           ×
         </button>
       </div>
@@ -268,7 +280,7 @@ function FillCard({
         <Row
           label="Settlement"
           value={isOnChain ? "On-chain ✓" : "Off-chain (pending)"}
-          valueClass={isOnChain ? "text-[#1fae5b]" : "text-[#a3a3a3]"}
+          valueClass={isOnChain ? "text-[#1fae5b]" : "text-muted-foreground"}
         />
       </div>
 
@@ -298,7 +310,7 @@ function baseAssetOf(marketId: number): string {
 function Row({
   label,
   value,
-  valueClass = "text-[#f5f5f5]",
+  valueClass = "text-foreground",
 }: {
   label: string;
   value: string;
@@ -306,7 +318,7 @@ function Row({
 }) {
   return (
     <div className="flex justify-between text-[12px]">
-      <span className="text-[#737373]">{label}</span>
+      <span className="text-subtle">{label}</span>
       <span className={`font-medium tabular ${valueClass}`}>{value}</span>
     </div>
   );

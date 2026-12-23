@@ -1,6 +1,6 @@
 html,
 body {
-  background: #19191a !important;
+  background: #0b0d19 !important;
 }
 
 .layout__area--left,
@@ -9,7 +9,7 @@ body {
 [class*="sideToolbar"],
 [class*="side-toolbar"],
 [class*="toolbar-"][class*="isHidden"] {
-  background: #19191a !important;
+  background: #0b0d19 !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
@@ -43,14 +43,14 @@ body {
 [class*="side-toolbar"] div,
 [class*="side-toolbar"] nav,
 [class*="side-toolbar"] section {
-  background-color: #19191a !important;
+  background-color: #0b0d19 !important;
 }
 
 [class*="drawingToolbar"] [class*="group"],
 [class*="drawing-toolbar"] [class*="group"],
 [class*="sideToolbar"] [class*="group"],
 [class*="side-toolbar"] [class*="group"] {
-  background: #19191a !important;
+  background: #0b0d19 !important;
 }
 
 [class*="drawingToolbar"] [class*="separator"],

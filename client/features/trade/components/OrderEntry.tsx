@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getBalance, getAccountHealth } from "@/lib/stellar/contracts";
 import { amountToHuman, formatMarketPrice, formatMarketUsd, priceToHuman, toPriceInput } from "@/lib/format";
-import { freighterConnect, freighterIsInstalled, isOnExpectedNetwork } from "@/lib/stellar/freighter";
+import { isOnExpectedNetwork } from "@/lib/stellar/signer";
 import { calcLiqPrice } from "@/lib/math";
 import { UsdcLogo, logoFor } from "@/components/common/AssetLogos";
 import { useTradeSettings } from "@/stores/settings";
@@ -46,7 +46,7 @@ export function OrderEntry({
   side?: "buy" | "sell";
   setSide?: (v: "buy" | "sell") => void;
 }) {
-  const { address, connected, connecting, setAddress, setConnected, setConnecting, setWrongNetwork } =
+  const { address, connected, passkey, openLogin, setWrongNetwork } =
     useWalletStore();
   const queryClient = useQueryClient();
   const addOrder = useLocalOrders((s) => s.addOrder);
@@ -162,30 +162,8 @@ export function OrderEntry({
     return formatMarketUsd(market, liq);
   })();
 
-  async function handleConnect() {
-    const installed = await freighterIsInstalled();
-    if (!installed) {
-      toast.error("Freighter not found — install from freighter.app then refresh.");
-      return;
-    }
-    setConnecting(true);
-    try {
-      const addr = await freighterConnect();
-      setAddress(addr);
-      setConnected(true);
-      const ok = await isOnExpectedNetwork();
-      setWrongNetwork(!ok);
-      if (!ok) toast.warning("Switch Freighter to the configured Stellar network.");
-      else toast.success("Wallet connected");
-    } catch (e) {
-      toast.error(String(e));
-    } finally {
-      setConnecting(false);
-    }
-  }
-
   async function handleSubmit() {
-    if (!address || !connected) { toast.error("Connect your wallet first"); return; }
+    if (!address || !connected) { toast.error("Log in first"); return; }
     // Re-check live in case user switched networks in Freighter after connecting
     const onCorrectNetwork = await isOnExpectedNetwork();
     if (!onCorrectNetwork) {
@@ -299,8 +277,8 @@ export function OrderEntry({
     }
   }
 
-  const rowCls = "flex justify-between items-center text-[12px] text-[#a3a3a3]";
-  const valCls = "text-[#737373] font-mono";
+  const rowCls = "flex justify-between items-center text-[12px] text-muted-foreground";
+  const valCls = "text-subtle font-mono";
   const showTpSl = false;
   // Degen mode: kept in code but hidden for v1 — its old 500x cap exceeded the
   // on-chain max leverage, so the toggle only misled users.
@@ -310,11 +288,11 @@ export function OrderEntry({
     <div className="relative flex flex-col">
       <div className="flex flex-col gap-[10px] p-3">
         {/* Long / Short */}
-        <div className="grid grid-cols-2 rounded-[9px] overflow-hidden bg-[#212128] border border-[#334155]">
+        <div className="grid grid-cols-2 rounded-[9px] overflow-hidden bg-card border border-input">
           <button
             onClick={() => setSide("buy")}
             className={`py-[9px] text-center text-[12.5px] font-semibold transition-colors ${
-              side === "buy" ? "bg-[#1fae5b] text-white" : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+              side === "buy" ? "trade-buy text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Long/Buy
@@ -322,7 +300,7 @@ export function OrderEntry({
           <button
             onClick={() => setSide("sell")}
             className={`py-[9px] text-center text-[12.5px] font-semibold transition-colors ${
-              side === "sell" ? "bg-[#e8716f] text-white" : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+              side === "sell" ? "trade-sell text-white" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             Short/Sell
@@ -331,13 +309,13 @@ export function OrderEntry({
 
         {/* Order type + price display */}
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(116px,1fr)] gap-2">
-          <div className="grid h-[36px] grid-cols-2 rounded-[8px] bg-[#212128] p-[2px]">
+          <div className="grid h-[36px] grid-cols-2 rounded-[8px] bg-card p-[2px]">
             <button
               type="button"
               className={`rounded-[6px] text-[11.5px] font-bold transition-colors ${
                 orderType === "market"
-                  ? "border border-[#46d985] bg-[#24332c] text-[#46d985]"
-                  : "text-[#8f98aa] hover:text-[#f5f5f5]"
+                  ? "active-control"
+                  : "text-[#8f98aa] hover:text-foreground"
               }`}
               onClick={() => {
                 setOrderType("market");
@@ -351,8 +329,8 @@ export function OrderEntry({
               type="button"
               className={`rounded-[6px] text-[11.5px] font-bold transition-colors ${
                 orderType === "limit"
-                  ? "border border-[#46d985] bg-[#24332c] text-[#46d985]"
-                  : "text-[#8f98aa] hover:text-[#f5f5f5]"
+                  ? "active-control"
+                  : "text-[#8f98aa] hover:text-foreground"
               }`}
               onClick={() => {
                 setOrderType("limit");
@@ -363,15 +341,15 @@ export function OrderEntry({
             </button>
           </div>
           {orderType === "limit" ? (
-            <div className="flex h-[36px] min-w-0 items-center justify-end gap-2 rounded-[8px] bg-[#212128] px-3">
+            <div className="order-field flex h-[36px] min-w-0 items-center justify-end gap-2 rounded-[8px] bg-card px-3">
               <span className="font-mono text-[12.5px] font-medium text-[#8f98aa]">$</span>
               <input
-                className="min-w-0 flex-1 bg-transparent text-right font-mono text-[12.5px] font-medium text-[#f5f5f5] outline-none placeholder:text-[#737373]"
+                className="min-w-0 flex-1 bg-transparent text-right font-mono text-[12.5px] font-medium text-foreground outline-none placeholder:text-subtle"
                 placeholder={midDisplay === "—" ? "0.0000" : midDisplay}
                 value={limitPrice}
                 onChange={(e) => setLimitPrice(sanitizeNumericInput(e.target.value))}
               />
-              <span className="rounded-[5px] bg-[#2a2a31] px-2 py-[4px] text-[10.5px] font-semibold text-[#737373]">
+              <span className="rounded-[5px] bg-accent px-2 py-[4px] text-[10.5px] font-semibold text-subtle">
                 LIMIT
               </span>
             </div>
@@ -395,8 +373,8 @@ export function OrderEntry({
         </div>
 
         {/* Order size field */}
-        <div className="bg-[#212128] border border-[#334155] rounded-[9px] p-2 flex flex-col gap-1">
-          <div className="flex items-center justify-between text-[12px] text-[#a3a3a3]">
+        <div className="order-field bg-card border border-input rounded-[9px] p-2 flex flex-col gap-1">
+          <div className="flex items-center justify-between text-[12px] text-muted-foreground">
             <div className="flex items-center gap-[5px]">
               <span>Order Size</span>
     
@@ -404,7 +382,7 @@ export function OrderEntry({
           </div>
           <div className="flex items-center justify-between gap-2">
             <input
-              className="flex-1 bg-transparent border-0 outline-none text-[#f5f5f5] font-mono text-[17px] font-medium text-right w-full"
+              className="flex-1 bg-transparent border-0 outline-none text-foreground font-mono text-[17px] font-medium text-right w-full"
               placeholder="0"
               value={size}
               onChange={(e) => setSize(sanitizeNumericInput(e.target.value))}
@@ -414,14 +392,14 @@ export function OrderEntry({
             <button
               type="button"
               onClick={() => setSizeInQuote((v) => !v)}
-              className="flex items-center gap-1.5 px-2 py-[3px] bg-[#212128] border border-[#334155] rounded-[6px] text-[#f5f5f5] text-[12px] font-medium transition-colors hover:border-[#475569]"
+              className="flex items-center gap-1.5 px-2 py-[3px] bg-card border border-input rounded-[6px] text-foreground text-[12px] font-medium transition-colors hover:border-ring/60"
               title="Toggle order size denomination"
             >
               {sizeInQuote ? <UsdcLogo size={15} /> : logoFor(baseSymbol, 15)}
               {sizeUnit}
-              <Shuffle size={13} className="text-[#a3a3a3]" />
+              <Shuffle size={13} className="text-muted-foreground" />
             </button>
-            <span className="font-mono text-[11px] text-[#737373]">
+            <span className="font-mono text-[11px] text-subtle">
               ${sizeNum > 0 && execPrice > 0 ? (baseSizeNum * execPrice).toFixed(2) : "0.00"}
             </span>
           </div>
@@ -430,7 +408,7 @@ export function OrderEntry({
         {/* Degen mode */}
         {showDegenMode && (
         <div className="flex items-center justify-between px-1">
-          <span className="text-[12px] font-semibold text-[#f5f5f5]">Degen Mode</span>
+          <span className="text-[12px] font-semibold text-foreground">Degen Mode</span>
           <button
             type="button"
             aria-pressed={degenMode}
@@ -443,12 +421,12 @@ export function OrderEntry({
               setDegenPromptOpen(true);
             }}
             className={`relative h-[24px] w-[44px] rounded-full border transition-colors ${
-              degenMode ? "border-[#e2a9f1] bg-[#e2a9f1]/20" : "border-[#334155] bg-[#212128]"
+              degenMode ? "border-ring bg-ring/20" : "border-input bg-card"
             }`}
           >
             <span
               className={`absolute left-0 top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full transition-transform ${
-                degenMode ? "translate-x-[21px] bg-[#e2a9f1]" : "translate-x-[3px] bg-[#a3a3a3]"
+                degenMode ? "translate-x-[21px] bg-ring" : "translate-x-[3px] bg-muted-foreground"
               }`}
             />
           </button>
@@ -458,14 +436,14 @@ export function OrderEntry({
         {/* Order leverage — inline slider */}
         <div className="px-[2px] py-[2px]">
           <div className="flex items-center justify-between mb-[7px]">
-            <span className="flex items-center gap-[6px] text-[12px] text-[#a3a3a3]">
+            <span className="flex items-center gap-[6px] text-[12px] text-muted-foreground">
               Order Leverage
               <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <rect x="4" y="3" width="16" height="18" rx="2" />
                 <path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01" />
               </svg>
             </span>
-            <span className="font-mono text-[14px] font-medium text-[#f5f5f5]">{effectiveLeverage}x</span>
+            <span className="font-mono text-[14px] font-medium text-foreground">{effectiveLeverage}x</span>
           </div>
           <input
             type="range"
@@ -474,14 +452,14 @@ export function OrderEntry({
             step={1}
             value={effectiveLeverage}
             onChange={(e) => setLeverage(Number(e.target.value))}
-            className="w-full h-[4px] cursor-pointer accent-[#f5f5f5]"
+            className="w-full h-[4px] cursor-pointer accent-ring drop-shadow-[0_0_5px_#777aff66]"
             aria-label="Order leverage"
           />
-          <div className="flex justify-between font-mono text-[10.5px] text-[#737373] mt-[6px]">
+          <div className="flex justify-between font-mono text-[10.5px] text-subtle mt-[6px]">
             {levMarks.map((m) => (
               <span
                 key={m}
-                className={effectiveLeverage === m ? "text-[#f5f5f5]" : ""}
+                className={effectiveLeverage === m ? "text-foreground" : ""}
               >
                 {m}x
               </span>
@@ -529,14 +507,10 @@ export function OrderEntry({
         {/* Place order button */}
         {!connected ? (
           <button
-            onClick={handleConnect}
-            disabled={connecting}
-            className="w-full py-[13px] rounded-[9px] text-[13.5px] font-semibold text-[#19191A] transition-colors disabled:opacity-50"
-            style={{ background: "#f5f5f5", letterSpacing: ".01em" }}
-            onMouseOver={(e) => (e.currentTarget.style.background = "#e5e7eb")}
-            onMouseOut={(e) => (e.currentTarget.style.background = "#f5f5f5")}
+            onClick={openLogin}
+            className="glow-primary tracking-[.01em] w-full py-[13px] rounded-[9px] text-[13.5px] font-semibold disabled:opacity-50"
           >
-            {connecting ? "Connecting…" : "Connect Wallet"}
+            {passkey ? "Connect trading account" : "Log in"}
           </button>
         ) : (
           <button
@@ -544,8 +518,8 @@ export function OrderEntry({
             disabled={loading || (parseFloat(marginRequired) > 0 && parseFloat(marginRequired) > amountToHuman(availableToTrade))}
             className={`w-full py-[13px] rounded-[9px] text-[13.5px] font-semibold text-white transition-colors disabled:opacity-50 ${
               side === "buy"
-                ? "bg-[#1fae5b] hover:brightness-110"
-                : "bg-[#e8716f] hover:brightness-110"
+                ? "trade-buy hover:brightness-110"
+                : "trade-sell hover:brightness-110"
             }`}
           >
             {loading
@@ -557,31 +531,31 @@ export function OrderEntry({
         )}
 
         {/* Order summary */}
-        <div className="flex flex-col gap-1.5 rounded-[9px] bg-[#212128] p-3">
+        <div className="order-summary flex flex-col gap-1.5 rounded-[9px] bg-card p-3">
           <div className={rowCls}>
             <span>{orderType === "market" ? "Expected Price" : "Limit Price"}</span>
-            <span className="font-mono text-[#f5f5f5]">
+            <span className="font-mono text-foreground">
               {execPrice > 0 ? formatMarketUsd(market, execPrice) : "—"}
             </span>
           </div>
           <div className={rowCls}>
             <span>Est. Liquidation Price</span>
-            <span className={`font-mono ${liqPriceDisplay !== "—" ? "text-amber-400" : "text-[#f5f5f5]"}`}>
+            <span className={`font-mono ${liqPriceDisplay !== "—" ? "text-amber-400" : "text-foreground"}`}>
               {liqPriceDisplay}
             </span>
           </div>
           <div className={rowCls}>
             <span>Order Value</span>
-            <span className="font-mono text-[#f5f5f5]">${orderValue}</span>
+            <span className="font-mono text-foreground">${orderValue}</span>
           </div>
           <div className={rowCls}>
             <span>Margin Required</span>
-            <span className="font-mono text-[#f5f5f5]">${marginRequired}</span>
+            <span className="font-mono text-foreground">${marginRequired}</span>
           </div>
           {orderType === "market" && (
             <div className={rowCls}>
               <span>Slippage</span>
-              <span className="flex items-center gap-2 font-mono text-[#f5f5f5]">
+              <span className="flex items-center gap-2 font-mono text-foreground">
                 Est: - / Max: 1%
                 <span className="text-[#ff9440]"><EditIcon /></span>
               </span>
@@ -597,7 +571,7 @@ export function OrderEntry({
                 </svg>
               )}
             </span>
-            <span className="font-mono text-[#f5f5f5]">
+            <span className="font-mono text-foreground">
               {orderType === "market" ? "0.035%" : "0.035% | 0.005%"}
             </span>
           </div>
@@ -628,43 +602,43 @@ function DegenModeModal({
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onMouseDown={onCancel} />
       <div
-        className="relative max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-[#334155] bg-[#19191A] p-5 pb-[max(20px,env(safe-area-inset-bottom))] text-[#f5f5f5] shadow-[0_20px_60px_rgba(0,0,0,.6)] sm:w-[420px] sm:rounded-xl sm:pb-5"
+        className="terminal-panel relative max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl border border-input bg-background p-5 pb-[max(20px,env(safe-area-inset-bottom))] text-foreground shadow-[0_20px_60px_rgba(0,0,0,.6)] sm:w-[420px] sm:rounded-xl sm:pb-5"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[17px] font-bold text-[#f5f5f5]">Degen Mode</div>
-            <div className="mt-1 text-[12px] text-[#a3a3a3]">Confirm elevated leverage risk</div>
+            <div className="text-[17px] font-bold text-foreground">Degen Mode</div>
+            <div className="mt-1 text-[12px] text-muted-foreground">Confirm elevated leverage risk</div>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="w-7 h-7 grid place-items-center rounded-[6px] text-[#a3a3a3] hover:text-[#f5f5f5] hover:bg-[#212128] transition-colors"
+            className="w-7 h-7 grid place-items-center rounded-[6px] text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="mt-4 rounded-[12px] border border-[#334155] bg-[#212128] p-4">
+        <div className="mt-4 rounded-[12px] border border-input bg-card p-4">
           <div className="text-center">
-            <div className="text-[12px] font-semibold uppercase tracking-[.16em] text-[#a3a3a3]">Are you</div>
-            <div className="mt-1 text-[20px] font-black uppercase tracking-[.08em] text-[#f5f5f5]">
+            <div className="text-[12px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Are you</div>
+            <div className="mt-1 text-[20px] font-black uppercase tracking-[.08em] text-foreground">
               Degen Enough?
             </div>
           </div>
-          <div className="my-4 h-px bg-[#2A2A31]" />
+          <div className="my-4 h-px bg-accent" />
           <ul className="space-y-3 text-[13px] leading-5 text-[#d4d4d8]">
             <li className="flex gap-3">
-              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#a3a3a3]" />
+              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" />
               <span>Degen positions can be liquidated extremely quickly during rapid price moves.</span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#a3a3a3]" />
+              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" />
               <span>At 500x, every tick matters and small execution delays can materially change risk.</span>
             </li>
             <li className="flex gap-3">
-              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#a3a3a3]" />
+              <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" />
               <span>You are trading at your own risk. Use this mode only when you understand liquidation risk.</span>
             </li>
           </ul>
@@ -674,19 +648,19 @@ function DegenModeModal({
           <button
             type="button"
             onClick={onCancel}
-            className="h-12 rounded-[10px] border border-[#334155] bg-[#212128] text-[14px] font-semibold text-[#a3a3a3] hover:text-[#f5f5f5] hover:border-[#475569] transition-colors"
+            className="h-12 rounded-[10px] border border-input bg-card text-[14px] font-semibold text-muted-foreground hover:text-foreground hover:border-ring/60 transition-colors"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onAccept}
-            className="h-12 rounded-[10px] text-[14px] font-bold text-[#19191A] bg-[#e2a9f1] hover:brightness-110 transition"
+            className="h-12 rounded-[10px] text-[14px] font-bold glow-primary transition"
           >
             Accept & Continue
           </button>
         </div>
-        <p className="mt-3 text-center text-[11px] text-[#737373]">
+        <p className="mt-3 text-center text-[11px] text-subtle">
           This only changes the order ticket leverage cap.
         </p>
       </div>
@@ -718,12 +692,12 @@ function TpSlBox({
   };
 
   return (
-    <div className="flex h-[36px] items-center justify-between gap-2 rounded-[8px] bg-[#212128] px-2.5 text-[11.5px]">
+    <div className="flex h-[36px] items-center justify-between gap-2 rounded-[8px] bg-card px-2.5 text-[11.5px]">
       <span className="text-[#9fb0c9]">{label}</span>
       <span className="flex min-w-0 items-center gap-1.5 font-mono text-[#9fb0c9]">
         {prefix && <span>{prefix}</span>}
         <input
-          className="min-w-0 max-w-[62px] bg-transparent text-right font-mono text-[#f5f5f5] outline-none placeholder:text-[#737373]"
+          className="min-w-0 max-w-[62px] bg-transparent text-right font-mono text-foreground outline-none placeholder:text-subtle"
           value={value}
           placeholder={placeholder}
           onChange={(e) => onChange(sanitize(e.target.value))}
@@ -733,7 +707,7 @@ function TpSlBox({
           <button
             type="button"
             onClick={onToggleUnit}
-            className="grid h-5 w-5 place-items-center rounded-[5px] bg-[#34343d] text-[#f5f5f5] transition-colors hover:bg-[#3d3d47]"
+            className="grid h-5 w-5 place-items-center rounded-[5px] bg-[#34343d] text-foreground transition-colors hover:bg-[#3d3d47]"
             aria-label={`Toggle ${label} unit`}
           >
             <SwapIcon />
@@ -755,12 +729,12 @@ function CheckBox({
 }) {
   return (
     <button
-      className={`flex items-center gap-2 text-[12.5px] transition-colors ${checked ? "text-[#f5f5f5]" : "text-[#a3a3a3]"}`}
+      className={`flex items-center gap-2 text-[12.5px] transition-colors ${checked ? "text-foreground" : "text-muted-foreground"}`}
       onClick={() => onChange(!checked)}
     >
       <div
         className={`w-[14px] h-[14px] rounded-[3px] border grid place-items-center transition-colors ${
-          checked ? "bg-[#f5f5f5] border-[#f5f5f5] text-[#19191A]" : "bg-[#212128] border-[#475569]"
+          checked ? "bg-ring border-ring text-background" : "bg-card border-ring/60"
         }`}
       >
         {checked && <CheckIcon />}

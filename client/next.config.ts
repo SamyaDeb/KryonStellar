@@ -46,6 +46,10 @@ const wsConnectSrc = wsOrigins.length
   ? [...new Set(wsOrigins)].join(" ")
   : "wss:";
 
+const privyEnabled = Boolean(process.env.NEXT_PUBLIC_PRIVY_APP_ID?.trim());
+const challenge = privyEnabled ? " https://challenges.cloudflare.com" : "";
+const auth = privyEnabled ? " https://auth.privy.io" : "";
+
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -55,12 +59,12 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://s3.tradingview.com`,
-  "frame-src 'self' https://s.tradingview.com https://www.tradingview.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://s3.tradingview.com${challenge}`,
+  `frame-src 'self' https://s.tradingview.com https://www.tradingview.com${auth}${challenge}`,
   // Both networks' RPC and Horizon endpoints are listed: the navbar toggle
   // serves both venues from one bundle, so a build for either must be able to
   // reach the other's chain endpoints after a switch.
-  `connect-src 'self' https://api.binance.com https://*.tradingview.com wss://*.tradingview.com https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org ${rpcOrigins}${wsConnectSrc}${isDev ? " ws://localhost:8080 ws://localhost:8081" : ""}`,
+  `connect-src 'self' https://api.binance.com https://*.tradingview.com wss://*.tradingview.com https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org https://testnet.mercurydata.app https://friendbot.stellar.org${auth} ${rpcOrigins}${wsConnectSrc}${isDev ? " ws://localhost:8080 ws://localhost:8081" : ""}`,
   "worker-src 'self' blob:",
 ].join("; ");
 
@@ -83,7 +87,8 @@ const nextConfig: NextConfig = {
   // only bare route paths fall through to these rewrites.
   async rewrites() {
     return {
-      beforeFiles: [],
+      // Keep the Vite page isolated from the terminal's global styles and providers.
+      beforeFiles: [{ source: "/", destination: "/landing/index.html" }],
       afterFiles: [
         // Docusaurus (trailingSlash:false) emits flat .html files, e.g.
         // /docs/architecture/protocol.html. Real assets (js/css/img) exist on

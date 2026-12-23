@@ -25,7 +25,7 @@ export function TopNav() {
 
   return (
     <header
-      className="relative shrink-0 border-b border-[#2A2A31] bg-[#212128]"
+      className="app-nav relative shrink-0 border-b border-border"
       style={{ paddingTop: "max(6px, env(safe-area-inset-top))" }}
     >
       <div className="flex items-center justify-between gap-2 px-3 pb-[6px] sm:px-[14px]">
@@ -36,20 +36,14 @@ export function TopNav() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-[7px] text-[#a3a3a3] hover:bg-[#19191A] hover:text-[#f5f5f5] transition-colors md:hidden"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-[7px] text-muted-foreground hover:bg-background hover:text-foreground transition-colors md:hidden"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
 
-          <Link href="/" className="flex shrink-0 items-center gap-[8px] select-none">
-            <Image src="/logo.png" alt="Kryon" width={36} height={11} priority className="object-contain" />
-            <span
-              className="text-[18px] font-bold text-[#f5f5f5]"
-              style={{ fontFamily: "var(--font-poppins), 'Poppins', system-ui, sans-serif" }}
-            >
-              KRYON
-            </span>
-          </Link>
+          <a href="/" aria-label="KRYON" className="flex shrink-0 items-center select-none">
+            <Image src="/landing/wordmark.svg" alt="" width={104} height={21} priority className="brand-mark h-4 w-auto sm:h-[21px]" />
+          </a>
 
           {/* Desktop / tablet inline nav */}
           <nav className="hidden gap-[6px] md:flex">
@@ -59,8 +53,9 @@ export function TopNav() {
                 <Link
                   key={t.label}
                   href={t.href}
+                  aria-current={active ? "page" : undefined}
                   className={`px-[12px] py-[6px] rounded-[6px] text-[13px] font-medium transition-colors ${
-                    active ? "text-[#f5f5f5]" : "text-[#a3a3a3] hover:text-[#f5f5f5]"
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {t.label}
@@ -89,9 +84,9 @@ export function TopNav() {
             className="fixed inset-0 z-40 bg-black/50 md:hidden"
             onClick={() => setMenuOpen(false)}
           />
-          <nav className="absolute inset-x-0 top-full z-50 border-b border-[#2A2A31] bg-[#212128] p-2 shadow-[0_20px_40px_rgba(0,0,0,.5)] md:hidden">
-            <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#2A2A31] px-2 pb-3 sm:hidden">
-              <span className="text-[13px] font-medium text-[#a3a3a3]">Network</span>
+          <nav className="absolute inset-x-0 top-full z-50 border-b border-border bg-card p-2 shadow-[0_20px_40px_rgba(0,0,0,.5)] md:hidden">
+            <div className="mb-2 flex items-center justify-between gap-2 border-b border-border px-2 pb-3 sm:hidden">
+              <span className="text-[13px] font-medium text-muted-foreground">Network</span>
               <NetworkBadge />
             </div>
             {TABS.map((t) => {
@@ -100,9 +95,10 @@ export function TopNav() {
                 <Link
                   key={t.label}
                   href={t.href}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                   className={`block rounded-[8px] px-4 py-3 text-[15px] font-medium transition-colors ${
-                    active ? "bg-[#19191A] text-[#f5f5f5]" : "text-[#a3a3a3] hover:bg-[#19191A] hover:text-[#f5f5f5]"
+                    active ? "text-foreground" : "text-muted-foreground hover:bg-background hover:text-foreground"
                   }`}
                 >
                   {t.label}

@@ -104,7 +104,7 @@ export function PositionsTable({
       {/* Desktop: dense table */}
       <table className="hidden w-full text-[12px] tabular lg:table">
         <thead>
-          <tr className="text-[10px] text-[#737373] font-semibold uppercase tracking-wider">
+          <tr className="text-[10px] text-subtle font-semibold uppercase tracking-wider">
             {cols.map((h, i) => (
               <th
                 key={h || `act-${i}`}
@@ -184,7 +184,7 @@ function getPositionView(position: RawPosition, markPrice: bigint | undefined, e
     ? calcUnrealizedPnl(position.isLong, position.size, position.entryPrice, markPrice)
     : null;
   const pnlHuman = pnl !== null ? amountToHuman(pnl) : null;
-  const pnlColor = pnlHuman === null ? "text-[#a3a3a3]" : pnlHuman >= 0 ? "text-[#1fae5b]" : "text-[#e34c4c]";
+  const pnlColor = pnlHuman === null ? "text-muted-foreground" : pnlHuman >= 0 ? "text-[#1fae5b]" : "text-[#e34c4c]";
 
   const notional = sizeHuman * refPrice;
   const imRate = (market?.initialMarginBps ?? 0) / 10_000;
@@ -243,9 +243,9 @@ function MarketLabel({ v, badge = true }: { v: PositionView; badge?: boolean }) 
   return (
     <div className="flex items-center gap-2">
       {logoFor(v.baseSymbol, 16)}
-      <span className="font-semibold text-[#f5f5f5]">
+      <span className="font-semibold text-foreground">
         {v.baseSymbol}
-        <span className="text-[#737373] font-normal">/USDC</span>
+        <span className="text-subtle font-normal">/USDC</span>
       </span>
       {badge && (
         <span className={`rounded-[5px] px-1.5 py-0.5 text-[10px] font-bold tracking-wide ${v.sideBadge}`}>
@@ -276,7 +276,7 @@ function PositionRow({
   const v = getPositionView(position, markPrice, equity);
 
   return (
-    <tr className="border-t border-[#2A2A31] hover:bg-white/[0.02] transition-colors">
+    <tr className="border-t border-border hover:bg-white/[0.02] transition-colors">
       <td className="pl-4 pr-2 py-[10px] text-left">
         <MarketLabel v={v} />
       </td>
@@ -284,10 +284,10 @@ function PositionRow({
         <span className={`font-semibold ${v.isLong ? "text-[#1fae5b]" : "text-[#e34c4c]"}`}>
           {v.sizeDisplay}
         </span>{" "}
-        <span className="text-[#737373]">{v.baseSymbol}</span>
+        <span className="text-subtle">{v.baseSymbol}</span>
       </td>
-      <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">{v.entryDisplay}</td>
-      <td className="px-3 py-[10px] text-right text-[#f5f5f5] font-medium">
+      <td className="px-3 py-[10px] text-right text-foreground font-medium">{v.entryDisplay}</td>
+      <td className="px-3 py-[10px] text-right text-foreground font-medium">
         {v.markDisplay}
       </td>
       {!hidePnl && (
@@ -296,7 +296,7 @@ function PositionRow({
         </td>
       )}
       {!hideLiqPrice && <td className="px-3 py-[10px] text-right text-amber-400">{v.liqPrice ?? "—"}</td>}
-      <td className="px-3 py-[10px] text-right text-[#a3a3a3]">
+      <td className="px-3 py-[10px] text-right text-muted-foreground">
         <span className="inline-flex items-center justify-end gap-1">
           {v.positionMargin.toFixed(2)} <UsdcLogo size={12} />
         </span>
@@ -327,7 +327,7 @@ function PositionCard({
   const v = getPositionView(position, markPrice, equity);
 
   return (
-    <div className="rounded-[10px] border border-[#2A2A31] bg-[#212128] p-3">
+    <div className="rounded-[10px] border border-border bg-card p-3">
       <div className="flex items-center justify-between gap-2">
         <MarketLabel v={v} />
         <CloseButton closing={closing} setClosing={setClosing} onClose={onClose} />
@@ -335,7 +335,7 @@ function PositionCard({
       <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[12.5px] tabular">
         <Field label="Size">
           <span className={v.isLong ? "text-[#1fae5b]" : "text-[#e34c4c]"}>{v.sizeDisplay}</span>{" "}
-          <span className="text-[#737373]">{v.baseSymbol}</span>
+          <span className="text-subtle">{v.baseSymbol}</span>
         </Field>
         {!hidePnl && (
           <Field label="PnL" align="right">
@@ -343,10 +343,10 @@ function PositionCard({
           </Field>
         )}
         <Field label="Entry">
-          <span className="text-[#f5f5f5]">{v.entryDisplay}</span>
+          <span className="text-foreground">{v.entryDisplay}</span>
         </Field>
         <Field label="Mark" align="right">
-          <span className="text-[#f5f5f5]">{v.markDisplay}</span>
+          <span className="text-foreground">{v.markDisplay}</span>
         </Field>
         {!hideLiqPrice && (
           <Field label="Liq. Price">
@@ -354,7 +354,7 @@ function PositionCard({
           </Field>
         )}
         <Field label="Margin" align={hideLiqPrice ? "left" : "right"}>
-          <span className="inline-flex items-center gap-1 text-[#a3a3a3]">
+          <span className="inline-flex items-center gap-1 text-muted-foreground">
             {v.positionMargin.toFixed(2)} <UsdcLogo size={12} />
           </span>
         </Field>
@@ -374,7 +374,7 @@ function Field({
 }) {
   return (
     <div className={`flex flex-col gap-0.5 ${align === "right" ? "items-end text-right" : "items-start"}`}>
-      <span className="text-[10px] uppercase tracking-wider text-[#737373]">{label}</span>
+      <span className="text-[10px] uppercase tracking-wider text-subtle">{label}</span>
       <span className="font-medium">{children}</span>
     </div>
   );
@@ -391,7 +391,7 @@ function CloseButton({
 }) {
   return (
     <button
-      className="shrink-0 rounded-[6px] border border-[#334155] px-3 py-1.5 text-[12px] font-semibold text-[#f5f5f5] transition-colors hover:border-[#475569] hover:bg-[#212128] disabled:opacity-50"
+      className="shrink-0 rounded-[6px] border border-input px-3 py-1.5 text-[12px] font-semibold text-foreground transition-colors hover:border-ring/60 hover:bg-card disabled:opacity-50"
       disabled={closing}
       onClick={async () => {
         setClosing(true);
@@ -406,8 +406,8 @@ function CloseButton({
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-[#a3a3a3]">
-      <span className="text-[13px] text-[#a3a3a3]">{text}</span>
+    <div className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
+      <span className="text-[13px] text-muted-foreground">{text}</span>
     </div>
   );
 }

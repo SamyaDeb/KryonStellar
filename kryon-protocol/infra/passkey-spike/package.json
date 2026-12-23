@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "verify": "node verify.mjs",
+    "build:terminal": "esbuild terminal.mjs --bundle --platform=browser --format=esm --minify --outfile=../../../client/lib/stellar/passkey-runtime.js",
     "build:onboarding": "esbuild onboarding-browser.mjs --bundle --platform=browser --format=esm --minify --outfile=onboarding.bundle.js"
   },
   "dependencies": {
